@@ -88,7 +88,9 @@ document.addEventListener('keydown', event => {
 
 for (const tape of document.querySelectorAll('.tape')) {
   tape.setAttribute('aria-hidden', 'true');
-  tape.textContent = (tape.textContent + '　 •　 ').repeat(9);
+  const track = document.createElement('span');
+  track.textContent = (tape.textContent + '　 ✦　 ').repeat(5);
+  tape.replaceChildren(track, track.cloneNode(true));
 }
 for (const title of document.querySelectorAll('.arc')) {
   const label = title.textContent;
@@ -101,4 +103,24 @@ for (const title of document.querySelectorAll('.arc')) {
     glyph.style.transform = 'translateY(' + position ** 2 * .7 + 'em) rotate(' + position * 17 + 'deg)';
     title.append(glyph);
   });
+}
+
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+if ('IntersectionObserver' in window) {
+  const reveals = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const item = entry.target;
+      reveals.unobserve(item);
+      item.classList.add('arrived');
+      if (motion.matches) continue;
+      const group = item.matches('.cards > *, .notes article, li');
+      const delay = group ? [...item.parentElement.children].indexOf(item) * 90 : 0;
+      item.animate([
+        { opacity: 0, transform: 'translateY(24px) scale(.98)' },
+        { opacity: 1, transform: 'none' }
+      ], {duration: 690, easing: 'cubic-bezier(.16,.76,.22,1)', delay, fill: 'backwards'});
+    }
+  }, {threshold: .08});
+  document.querySelectorAll('h1,h2:not(dialog h2),.cards > *,.notes article,.ticket,li,.split > div,.back img,figure').forEach(el => reveals.observe(el));
 }

@@ -40,20 +40,6 @@
   font-weight: 100 900;
   font-display: swap;
 }
-@font-face {
-  font-family: 'Caveat';
-  src: url(assets/fonts/caveat-latin.woff2);
-  unicode-range: U+0000-03FF,U+2000-2FFF;
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Caveat';
-  src: url(assets/fonts/caveat-cyrillic.woff2);
-  unicode-range: U+0400-052F;
-  font-weight: 100 900;
-  font-display: swap;
-}
 :root {
   --wine:#71102b;
   --dark:#480e20;
@@ -107,7 +93,7 @@ header .pill,.final .pill,dialog .button {background:var(--wine);color:var(--mil
 h1 {font-size:18vw;margin-top:3vw;line-height:1.2}
 h1 span {font-size:1.11em}
 .product,.strand,.first img,.back img,figure img {mix-blend-mode:multiply}
-.hero img,.hero p,.hero>.pill,.first img,.first p,.back img,.sea .pill,.final img {position:absolute}
+.hero img,.hero p,.hero>.pill,.first img,.first p,.back img,.final img {position:absolute}
 .hero .product {width:42%;left:29%;bottom:4.7vw}
 .hero p {left:3.35%;top:70%;width:23%;font-size:max(14px,1.72vw)}
 .hero .badge {left:67%;top:58%}
@@ -134,43 +120,23 @@ h1 span {font-size:1.11em}
 .clock h2 {font-size:14.8vw}
 .cards {display:grid;grid-template-columns:repeat(3,1fr);gap:2.6vw;margin:4vw 0 1vw}
 .cards>* {border-radius:2.2vw;padding:2vw}
-.cards>:first-child {rotate:-2deg}
-.cards>:last-child {rotate:2deg}
 .clock article {min-height:32vw}
 .clock article:first-child {background:white}
 .clock article:last-child {background:var(--milk)}
 .clock strong {font:var(--label);font-size:9.4vw}
 .clock h3,.cards button span {font-size:2.05vw;margin:2.5vw 0 1.4vw}
-.clock::after,.final::before {content:'';position:absolute;inset:auto 0 0;height:5.5vw;background:radial-gradient(ellipse at 50% 100%,var(--milk) 69%,transparent 70%) 0 0/10vw 100%}
+.clock::after {content:'';position:absolute;inset:auto 0 0;height:5.5vw;background:radial-gradient(ellipse at 50% 100%,var(--milk) 69%,transparent 70%) 0 0/10vw 100%}
 .back {min-height:53vw;padding-bottom:11vw}
 .back h2,.passport h2 {text-align:left;font-size:7.18vw}
 .back p,.passport p {width:43%;margin-top:7vw;font-size:2.15vw}
 .back img {width:46%;top:2%;right:2%}
 .back .badge {right:10%;top:49%;background:#f9f1df}
-.sea {height:65.5vw;background:url(assets/pearl.webp) center/cover}
-.sea .pill {background:var(--milk);rotate:-6deg;top:7%}
-.sea .badge {right:6%;bottom:9%}
-.stripes {padding:6vw 5vw;background:repeating-linear-gradient(90deg,var(--sky) 0 4.8vw,#e5f4ff 4.8vw 9.6vw)}
-.postcard {background:var(--milk);border-radius:1.6vw;rotate:-1.6deg;display:grid;grid-template-columns:1fr 1fr;padding:3vw}
 .arc {display:flex;justify-content:center;grid-column:1/-1;font-size:7.45vw;padding-bottom:7vw}
-.postcard .arc {font-size:6.8vw}
-figure {position:relative;align-self:center}
-figure img {width:87%}
-.stamp {position:absolute;right:4%;top:0;width:30%;rotate:10deg}
-figcaption,footer em {font:700 3.2vw Caveat,cursive;rotate:-10deg;position:absolute;bottom:6%;color:var(--wine)}
-.postcard>div {border-left:2px solid var(--sky);padding-left:3vw}
-.postcard p+p,.postcard p:not(:last-child) {padding-bottom:1.8vw;border-bottom:2px solid var(--sky);margin-bottom:1.8vw}
-.limit {background:url(assets/nacre.webp) center/cover;padding:9vw 0}
-.limit article {background:var(--milk);border-radius:5vw;width:53%;margin:auto;text-align:center;rotate:2deg;padding:5.5vw 3vw}
-.limit h2 {font-size:5.1vw;color:var(--dark);margin-bottom:3vw}
-.limit p {font-size:2.3vw}
-.limit .badge {right:-4%;top:-15%;width:11vw}
 #routes .arc {font-size:8.6vw;padding-bottom:4vw}
 .cards button {position:relative;text-align:left;padding:1vw 1vw 3vw;transition:translate .25s}
 .cards button:hover {translate:0 -1vw}
 .cards button:not(.wine) {background:var(--sky)}
 .cards button img {border-radius:1.65vw;height:25vw}
-.cards button::before {content:'';position:absolute;right:1vw;top:1.2vw;width:6vw;aspect-ratio:1;background:url(assets/stamp.webp) center/cover;rotate:9deg}
 .cards button span,.cards small {display:block;padding-left:.7vw}
 .cards button::after {content:'→';position:absolute;right:2vw;bottom:2vw;font-size:4vw}
 #routes p {text-align:center;margin:5vw auto 1vw}
@@ -186,19 +152,16 @@ figcaption,footer em {font:700 3.2vw Caveat,cursive;rotate:-10deg;position:absol
 .notes {display:grid;grid-template-columns:1fr 1fr;gap:4vw;padding:2vw}
 .notes article {position:relative;border-radius:1.8vw;min-height:22vw;padding:2.3vw;rotate:1.6deg}
 .notes article:first-child,.notes article:last-child {rotate:-1.6deg}
-.notes article::before {content:'';position:absolute;width:26%;height:2.3vw;background:#ffffff88;top:-.6vw;left:37%;rotate:3deg}
 .notes h3 {font-size:2.3vw;min-height:6.5vw}
-.final {background:linear-gradient(var(--sky) 6%,var(--milk) 6% 85%,var(--sky) 85%);height:83vw;text-align:center;padding-top:7vw}
-.final::before {top:0}
+.final {height:83vw;text-align:center;padding-top:7vw}
 .final h2 {font-size:18.4vw;color:var(--dark);line-height:1}
 .final h2 span {display:block;font-size:13.6vw}
 .final .product {width:33%;left:33.5%;top:46%}
 .final .strand {width:43%;right:-8%;top:55%;rotate:21deg}
 .final .pill {position:absolute;bottom:4%;left:50%;translate:-50%;font-size:2.4vw}
-footer {background:var(--dark);color:var(--milk);flex-wrap:wrap;border-top:5vw solid;border-image:repeating-linear-gradient(90deg,var(--sky) 0 4vw,var(--dark) 4vw 8vw) 1}
+footer {background:var(--dark);color:var(--milk);flex-wrap:wrap;padding-top:9vw}
 footer .logo {font-size:23vw}
 footer a {align-self:flex-start}
-footer em {right:8%;bottom:39%;color:var(--sky);font-size:5vw}
 footer div {width:100%;border-top:1px solid;padding-top:2vw;margin-top:3vw}
 dialog {margin:auto;width:min(92vw,570px);border:0;border-radius:22px;color:var(--dark);background:var(--milk);font-size:18px}
 dialog::backdrop {background:#360919ba}
@@ -236,7 +199,7 @@ dialog .button {padding:14px 20px;border-radius:30px}
   .law {padding:10vw 0 30vw}
   .law h2 {line-height:1.6}
   .law .badge {width:16vw;bottom:18%;right:5%}
-  .split,.cards,.notes,.postcard {grid-template-columns:1fr}
+  .split,.cards,.notes {grid-template-columns:1fr}
   .split {gap:6vw;margin-top:6vw}
   .split .badge {width:20vw;left:72%}
   .split p {margin-bottom:6vw}
@@ -253,25 +216,9 @@ dialog .button {padding:14px 20px;border-radius:30px}
   .back img {position:static;width:69vw;margin:auto}
   .back .badge {top:43%}
   .back p,.passport p {width:100%;margin-top:3vw;font-size:4.2vw}
-  .sea {height:118vw}
-  .sea .pill {font-size:4vw}
-  .stripes {padding:10vw 5vw}
-  .postcard {padding:6vw;border-radius:4vw;rotate:0}
-  .postcard .arc {font-size:6.6vw}
-  figure {margin:auto;width:80%}
-  figure img {width:100%}
-  figcaption {left:-12%;font-size:6vw}
-  .postcard>div {border:none;padding:6vw 0 0}
-  .postcard p:not(:last-child) {padding-bottom:4vw;margin-bottom:4vw}
-  .limit {padding:18vw 0}
-  .limit article {width:83%;padding:10vw 5vw}
-  .limit h2 {font-size:8vw;margin-bottom:7vw}
-  .limit p {font-size:4.1vw}
-  .limit .badge {width:19vw}
   #routes .arc {font-size:8vw}
   .cards button {padding:2vw 2vw 5vw}
   .cards button img {height:39vw;border-radius:3vw}
-  .cards button::before {width:12vw;right:3vw;top:3vw}
   .cards button::after {right:5vw;bottom:4vw;font-size:9vw}
   .cards button span,.cards small {padding-left:2vw}
   #routes p {margin-top:9vw;font-size:4vw}
@@ -283,7 +230,6 @@ dialog .button {padding:14px 20px;border-radius:30px}
   .notes {gap:7vw;margin-top:6vw}
   .notes article {padding:5vw;min-height:39vw;border-radius:4vw}
   .notes h3 {font-size:4.2vw;min-height:12vw}
-  .notes article::before {height:5vw;top:-1vw}
   .final {height:119vw;padding-top:14vw}
   .final h2 {font-size:17vw}
   .final h2 span {font-size:12vw}
@@ -291,10 +237,130 @@ dialog .button {padding:14px 20px;border-radius:30px}
   .final .pill {font-size:4.7vw}
   footer {font-size:3.6vw}
   footer .logo {font-size:21vw}
-  footer em {font-size:6vw;bottom:49%}
   footer div {display:grid;gap:2vw;margin-top:11vw;padding-top:4vw}
 }
 @media(prefers-reduced-motion:reduce) {
   :root {scroll-behavior:auto}
   * {transition:none!important}
 }
+
+/* Коллажи */
+header {background:var(--sky);border-radius:8vw;padding:.65vw 1.5vw}
+.hero {padding:1vw 1.5vw;height:102vw;background:linear-gradient(var(--milk) 72%,var(--sky) 72%)}
+h1 {margin-top:1vw;line-height:1.04}
+.hero::before,.law::before {content:"";position:absolute;inset:72% 0 auto;height:5vw;background:radial-gradient(ellipse at 50% 0,var(--milk) 69%,transparent 70%) 0 0/14vw 100%}
+.hero::after {content:"";position:absolute;inset:49vw 26% auto;aspect-ratio:1;background:#d7efff;clip-path:polygon(50% 0,58% 10%,69% 4%,73% 16%,85% 15%,84% 27%,96% 31%,90% 42%,100% 50%,90% 58%,96% 69%,84% 73%,85% 85%,73% 84%,69% 96%,58% 90%,50% 100%,42% 90%,31% 96%,27% 84%,15% 85%,16% 73%,4% 69%,10% 58%,0 50%,10% 42%,4% 31%,16% 27%,15% 15%,27% 16%,31% 4%,42% 10%)}
+.hero img,.final img {pointer-events:none;z-index:1}
+.hero .product {bottom:10vw}
+.conch,.coil,figure img {mix-blend-mode:multiply}
+.conch {width:31%;left:-8%;top:51%;rotate:-15deg}
+.coil {width:32%;right:-7%;top:45%;rotate:19deg}
+.hero p,.try,.volume,.tape,.final .pill {z-index:2}
+.hero p {background:white;border-radius:1vw;padding:1.2vw;top:78%;width:28%;rotate:-2deg;font-size:1.65vw}
+.try {background:var(--wine);color:var(--milk);top:81%;font-size:1.85vw}
+.hero .strand {bottom:-5%}
+.hero .tape {background:var(--wine);color:var(--milk);rotate:-5deg;bottom:6vw}
+.glints {position:absolute;top:53%;left:29%;width:4vw;z-index:2;pointer-events:none}
+.glints::before,.glints::after {content:"";display:block;width:100%;aspect-ratio:1;background:var(--wine);clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%)}
+.glints::after {position:absolute;left:105%;top:-50%;width:45%}
+.final .coil {top:48%}
+.final .glints {top:56%}
+.final .strand {width:34%;right:3%}
+.law {padding-top:8vw}
+.law::before {top:0;background:radial-gradient(ellipse at 50% 0,var(--sky) 69%,transparent 70%) 0 0/16.67% 100%}
+.split {grid-template-columns:1fr 1fr;gap:2vw;align-items:stretch}
+.split img,.split>div {border-radius:2.7vw}
+.split img {height:100%;min-height:44vw}
+.split>div {background:var(--sky);padding:4vw 3vw}
+.split .pill {background:var(--milk)}
+.clock,.passport {padding-top:9vw}
+.clock article {position:relative;padding-bottom:6vw;mask:radial-gradient(circle at 0 6vw,transparent 1vw,black 1.1vw) left/51% 100% no-repeat,radial-gradient(circle at 100% 6vw,transparent 1vw,black 1.1vw) right/51% 100% no-repeat}
+.clock article::after {content:"";position:absolute;inset:auto 2vw 2.4vw;height:2vw;background:linear-gradient(90deg,currentColor var(--progress,2%),transparent 0),linear-gradient(transparent,transparent);background-color:color-mix(in srgb,currentColor 25%,transparent);mask:repeating-linear-gradient(90deg,black 0 .23vw,transparent .23vw 6vw),repeating-linear-gradient(90deg,#0007 0 .14vw,transparent .14vw 1vw) center/100% 55% no-repeat}
+.clock article:nth-child(2) {--progress:51%}
+.clock article:last-child {--progress:100%}
+.back::before {content:"";position:absolute;background:var(--sky);width:38%;height:74%;right:7%;top:9%;rotate:5deg;border-radius:3vw}
+#conditions {display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding-top:7vw}
+#conditions h2 {text-align:left;font-size:6.8vw}
+#conditions h2::first-line {font-size:8.7vw}
+figure {position:relative}
+figure .glints {left:80%;top:23%}
+ol {padding:0;list-style:none;counter-reset:rules}
+li {counter-increment:rules;position:relative;border-top:1px solid #71102b66;padding:3.4vw 0 5vw 9vw}
+li::before {content:counter(rules,decimal-leading-zero);position:absolute;left:0;font:var(--display);font-size:4vw;color:var(--wine)}
+.limit {background:var(--wine);padding:0}
+.limit h2 {color:var(--milk);text-align:left;font-size:11.2vw;padding:10vw 3.4vw 3vw}
+.limit span {display:block;color:var(--sky);font-size:8.3vw;margin-top:1.8vw}
+.limit p {padding:10vw 12vw 11vw;text-align:center;font-size:2.9vw;background:linear-gradient(#bfe4fac9,#bfe4fac9),url(assets/wave.webp) center/cover}
+.clock::before,.passport::before,.limit::before,.limit::after,footer::before,.limit article::before {content:"";position:absolute;top:-1px;left:-1%;width:102%;height:6vw;background:var(--milk);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V6C68 -6 32 17 0 3Z'/%3E%3C/svg%3E") center/100% 100%;pointer-events:none}
+.limit::after {top:auto;bottom:-1px;rotate:180deg}
+.limit article::before {position:relative;display:block;margin-bottom:-6vw;background:var(--wine)}
+.limit article {display:flex;flex-direction:column}
+.limit h2 {order:-1}
+.limit article::before {z-index:1}
+.passport::before {transform:scaleX(-1)}
+.ticket {box-shadow:-.8vw 1.2vw var(--wine);top:22%}
+footer div {align-items:start}
+@media(max-width:700px){
+ .hero {height:178vw;padding:2vw 3vw;background:linear-gradient(var(--milk) 60%,var(--sky) 60%)}
+ header {padding:1.4vw 3vw}
+ .hero::before {top:60%}
+ .hero::after {inset:64vw 15% auto}
+ .hero .product {bottom:49vw}
+ .hero p {top:74%;width:89%;font-size:4.1vw;background:none;rotate:0;padding:0}
+ .try {top:83%;font-size:4vw}
+ .hero .strand {top:74%;left:68%}
+ .hero .tape {bottom:5vw}
+ .hero .conch {width:48%;left:-20%;top:42%}
+ .hero .coil {width:52%;right:-22%;top:37%}
+ .hero .glints {top:38%;left:26%}
+ .glints {width:5vw}
+ .final .glints {left:24%;top:46%}
+ .final .strand {top:52%;right:1%}
+ .split {grid-template-columns:1fr;gap:4vw}
+ .split img {aspect-ratio:1;height:auto}
+ .split>div {padding:7vw}
+ .clock article {padding-bottom:4vw}
+ .clock article::after {inset:8vw 4vw auto auto;width:32vw;height:4vw}
+ .back::before {width:65%;top:25%;right:18%;height:41%}
+ #conditions {display:block}
+ #conditions h2 {font-size:13vw}
+ #conditions h2::first-line {font-size:16vw}
+ figure {width:60vw;margin:3vw auto}
+ li {padding:5vw 0 6vw 15vw;font-size:4.1vw}
+ li::before {font-size:8vw}
+ .limit h2 {padding:15vw 5vw 10vw}
+ .limit span {font-size:8vw}
+ .limit p {font-size:4.8vw;padding:15vw 7vw}
+ .ticket {top:auto}
+ footer {padding-top:12vw}
+}
+
+.tape {display:flex}
+.tape span {flex:none;white-space:pre}
+@keyframes current {to {transform:translateX(-100%)}}
+@keyframes buoy {50% {transform:translateY(-1.3vw) rotate(-3deg)}}
+@keyframes gleam {50% {scale:.55;rotate:26deg;opacity:.62}}
+@keyframes surface {from {opacity:0;transform:translateY(18px)}}
+@keyframes measure {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
+@keyframes sway {50% {transform:translateX(3%)}}
+@media(prefers-reduced-motion:no-preference) {
+ .product,.first img,.coil {animation:buoy 6s ease-in-out infinite}
+ .coil {animation-delay:-3s;animation-duration:8s}
+ .glints::before,.glints::after {animation:gleam 2.8s ease-in-out infinite}
+ .glints::after {animation-delay:-1.4s}
+ .tape span {animation:current 45s linear infinite}
+ .law .tape span,.passport .tape span {animation-direction:reverse}
+ .tape:hover span {animation-play-state:paused}
+ .clock .arrived::after {animation:measure 1.25s .3s ease-out backwards}
+ .limit article::before {width:112%;left:-6%;animation:sway 7s ease-in-out infinite}
+ dialog[open],.phase,nav.open {animation:surface .4s ease-out}
+ .cards button img,.ticket {transition:filter .35s,rotate .45s}
+ .cards button:hover img {filter:saturate(1.3) brightness(1.1)}
+ .ticket:hover {rotate:-2deg}
+}
+@media(max-width:700px) {
+ #kit h2,.clock h2 {margin-inline:-3vw}
+ #kit h2 {font-size:9.55vw}
+ .clock h2 {font-size:13vw}
+}
+@media(min-width:701px) and (max-width:1100px) { .clock h2 {font-size:14vw} }
