@@ -110,11 +110,13 @@ h1 span {font-size:1.11em}
 .law {padding:3vw 0 11vw}
 .law h2 {font-size:8.68vw;line-height:1.32}
 .law h2 span {color:var(--sky)}
-.law .badge {right:7%;bottom:10%;color:var(--dark)}
+.law .badge {width:10vw;right:4%;bottom:12vw;color:var(--dark)}
 .law .tape {color:var(--dark);background:#f9f1df;rotate:3deg;bottom:2.7vw}
 .split {position:relative;display:grid;grid-template-columns:52% 42%;gap:5%;align-items:center;margin-top:3vw}
 .split img {border-radius:3vw}
-.split .badge {left:43%;top:0;background:#f9f1df;width:11vw}
+.kit-photo {position:relative;min-width:0}
+.kit-photo img {mix-blend-mode:normal}
+.kit-photo .badge {right:6%;top:6%;background:#f9f1df;width:21%}
 .split p {margin-bottom:4vw}
 .split .pill {rotate:-4deg}
 .clock {padding-bottom:10vw}
@@ -147,7 +149,7 @@ h1 span {font-size:1.11em}
 .ticket {position:absolute;top:17%;right:6%;width:40%;background:var(--milk);rotate:-7deg;border-radius:2vw;padding:2vw;font-size:1.88vw}
 .ticket strong {font:var(--display);font-size:4.2vw;margin-right:5vw}
 .ticket h3 {border-top:2px dashed;margin:1.5vw 0;padding-top:2vw;font-size:3.2vw;text-transform:none}
-.ticket::after {content:'';display:block;margin-top:2vw;height:3vw;background:repeating-linear-gradient(90deg,var(--wine) 0 .11vw,transparent .11vw .4vw,var(--wine) .4vw .7vw,transparent .7vw 1vw)}
+.ticket::after {content:'';display:block;width:83%;margin-top:2vw;height:3vw;background:repeating-linear-gradient(90deg,var(--wine) 0 .11vw,transparent .11vw .4vw,var(--wine) .4vw .7vw,transparent .7vw 1vw)}
 .ticket .badge {width:9vw;bottom:-18%;right:-6%;background:var(--wine)}
 .passport .tape {background:var(--wine);color:var(--milk)}
 .notes {display:grid;grid-template-columns:1fr 1fr;gap:4vw;padding:2vw}
@@ -200,10 +202,10 @@ dialog .button {padding:14px 20px;border-radius:30px}
   .first p {top:81%;left:6%;width:88%;font-size:4.4vw}
   .law {padding:10vw 0 30vw}
   .law h2 {line-height:1.6}
-  .law .badge {width:16vw;bottom:18%;right:5%}
+  .law .badge {width:14vw;bottom:19vw;right:4%}
   .split,.cards,.notes {grid-template-columns:1fr}
   .split {gap:6vw;margin-top:6vw}
-  .split .badge {width:20vw;left:72%}
+  .kit-photo {width:100%;margin:0}
   .split p {margin-bottom:6vw}
   .clock {padding-bottom:17vw}
   .clock h2 {font-size:13.6vw}
@@ -228,7 +230,7 @@ dialog .button {padding:14px 20px;border-radius:30px}
   .ticket strong {font-size:8vw}
   .ticket h3 {font-size:6vw;margin:4vw 0;padding-top:4vw}
   .ticket .badge {width:15vw;top:-7%;right:-6%}
-  .ticket::after {height:6vw}
+  .ticket::after {height:6vw;width:100%}
   .notes {gap:7vw;margin-top:6vw}
   .notes article {padding:5vw;min-height:39vw;border-radius:4vw}
   .notes h3 {font-size:4.2vw;min-height:12vw}
@@ -259,7 +261,7 @@ h1 {margin-top:1vw;line-height:1.04}
 .coil {width:32%;right:-7%;top:45%;rotate:19deg}
 .hero p,.try,.volume,.tape,.final .pill {z-index:2}
 .hero p {background:white;border-radius:1vw;padding:1.2vw;top:78%;width:28%;rotate:-2deg;font-size:1.65vw}
-.try {background:var(--wine);color:var(--milk);top:81%;font-size:1.85vw}
+.try {background:var(--wine);color:var(--milk);top:79%;font-size:1.85vw}
 .hero .strand {bottom:-5%}
 .hero .tape {background:var(--wine);color:var(--milk);rotate:-5deg;bottom:6vw}
 .glints {position:absolute;top:53%;left:29%;width:4vw;z-index:2;pointer-events:none}
