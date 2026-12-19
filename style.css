@@ -154,7 +154,7 @@ h1 span {font-size:1.11em}
 .notes article:first-child,.notes article:last-child {rotate:-1.6deg}
 .notes h3 {font-size:2.3vw;min-height:6.5vw}
 .final {height:83vw;text-align:center;padding-top:7vw}
-.final h2 {font-size:18.4vw;color:var(--dark);line-height:1}
+.final h2 {font-size:17.6vw;color:var(--dark);line-height:1}
 .final h2 span {display:block;font-size:13.6vw}
 .final .product {width:33%;left:33.5%;top:46%}
 .final .strand {width:43%;right:-8%;top:55%;rotate:21deg}
@@ -231,7 +231,7 @@ dialog .button {padding:14px 20px;border-radius:30px}
   .notes article {padding:5vw;min-height:39vw;border-radius:4vw}
   .notes h3 {font-size:4.2vw;min-height:12vw}
   .final {height:119vw;padding-top:14vw}
-  .final h2 {font-size:17vw}
+  .final h2 {font-size:16.3vw}
   .final h2 span {font-size:12vw}
   .final .product {width:48%;left:26%;top:40%}
   .final .pill {font-size:4.7vw}

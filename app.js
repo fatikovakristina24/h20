@@ -41,7 +41,7 @@ function render(minutes, phase) {
     button(minutes < 60 ? 'Применить ампулу в сценарии' : 'Завершить маршрут', () => render(minutes, 2));
   } else {
     heading.textContent = 'Паспорт маршрута готов';
-    copy.textContent = `${route.title} · ${minutes} минут по сюжету. Ты вернулась к воздушному дыханию в мире H2O.`;
+    copy.textContent = `${route.title} · ${minutes} минут по сюжету. Ты снова дышишь воздухом.`;
     button('Скачать паспорт', () => downloadPassport(minutes, route));
   }
   if (dialog.open) heading.focus();
