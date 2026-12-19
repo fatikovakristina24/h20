@@ -101,17 +101,17 @@ h1 span {font-size:1.11em}
 .volume {top:59%;left:19%;rotate:-14deg;background:#faefdf;font-size:2.75vw}
 .try {top:72%;right:3.5%;rotate:3deg;background:var(--sky)}
 .hero .strand {width:43%;left:-15%;bottom:-1%;rotate:-16deg}
-.first {height:65vw}
+.first {height:76vw}
 .first h2 {font-size:17.1vw}
 .first span {display:block;font-size:11.5vw;text-align:right;margin-top:3vw}
-.first img {width:51%;left:0;top:35%}
+.first img {width:51%;left:0;bottom:2vw}
 .first p {width:35%;right:6%;top:64%;font-size:2.32vw}
 .first .badge {left:41%;top:55%;width:10vw;background:var(--milk)}
 .law {padding:3vw 0 11vw}
 .law h2 {font-size:8.68vw;line-height:1.32}
-.law span {color:var(--sky)}
+.law h2 span {color:var(--sky)}
 .law .badge {right:7%;bottom:10%;color:var(--dark)}
-.law .tape {background:#f9f1df;rotate:3deg;bottom:2.7vw}
+.law .tape {color:var(--dark);background:#f9f1df;rotate:3deg;bottom:2.7vw}
 .split {position:relative;display:grid;grid-template-columns:52% 42%;gap:5%;align-items:center;margin-top:3vw}
 .split img {border-radius:3vw}
 .split .badge {left:43%;top:0;background:#f9f1df;width:11vw}
@@ -162,6 +162,7 @@ h1 span {font-size:1.11em}
 .final .pill {position:absolute;bottom:4%;left:50%;translate:-50%;font-size:2.4vw}
 footer {background:var(--dark);color:var(--milk);flex-wrap:wrap;padding-top:9vw}
 footer .logo {font-size:23vw}
+footer .logo sub {font-size:.46em;line-height:0;vertical-align:-.22em;letter-spacing:0;margin-inline:.06em}
 footer a {align-self:flex-start}
 footer div {width:100%;border-top:1px solid;padding-top:2vw;margin-top:3vw}
 dialog {margin:auto;width:min(92vw,570px);border:0;border-radius:22px;color:var(--dark);background:var(--milk);font-size:18px}
@@ -194,7 +195,7 @@ dialog .button {padding:14px 20px;border-radius:30px}
   .first {height:158vw}
   .first h2 {font-size:16vw}
   .first span {font-size:14vw}
-  .first img {top:30%;left:12%;width:76%}
+  .first img {bottom:auto;top:30%;left:12%;width:76%}
   .first .badge {top:33%;left:6%;width:19vw}
   .first p {top:81%;left:6%;width:88%;font-size:4.4vw}
   .law {padding:10vw 0 30vw}
