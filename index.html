@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffaef">
   <title>H₂O — Дыши водой</title>
-  <link rel="stylesheet" href="style.css?v=sea6">
-  <script defer src="app.js?v=sea3"></script>
+  <link rel="stylesheet" href="style.css?v=reef2">
+  <script defer src="app.js?v=reef2"></script>
 </head>
 <body>
 <main>
@@ -23,7 +23,7 @@
   <img class="product" src="assets/bottle.webp" alt="Прозрачная колба H₂O с голубой жидкостью и вишнёвой крышкой">
   <b class="badge">60 мин</b><span class="pill volume">50 мл</span>
   <p>Формула для дыхания под водой.<br>Одна колба на целый час.</p>
-  <a class="pill try" href="#routes">Пробное погружение →</a>
+  <a class="pill try" href="#routes">Пробное погружение в браузере →</a>
   <img class="strand" src="assets/pearls.webp" alt="">
   <div class="tape">Вода вместо воздуха</div>
 </section>
@@ -40,11 +40,17 @@
 <section id="kit">
   <h2>Что внутри?</h2>
   <div class="split">
-    <figure class="kit-photo"><img src="assets/kit.webp" alt="Колба и ампула на голубой плитке">
+    <figure class="kit-photo"><img src="assets/bottle.webp" alt="Колба H₂O с мини-ампулой в крышке">
     <b class="badge">2 в 1</b></figure>
     <div><h3>Колба, 50 мл</h3><p>Одна порция формулы H₂O на одно погружение.</p>
-    <h3>Ампула возврата</h3><p>Хранится в крышке. Нужна, чтобы вернуться к воздуху раньше срока.</p>
+    <h3>Ампула возврата</h3><p>Поддень язычок на крышке и потяни вверх. Внутри — мини-ампула.</p>
     <span class="pill">Комплект　/　4 900 ₽</span></div>
+  </div>
+  <div class="cap">
+    <h3>Как достать ампулу</h3>
+    <div><figure><img src="assets/cap-0.svg" alt=""><figcaption>1 · Поддень язычок</figcaption></figure>
+    <figure><img src="assets/cap-1.svg" alt=""><figcaption>2 · Потяни вверх</figcaption></figure>
+    <figure><img src="assets/cap-2.svg" alt=""><figcaption>3 · Достань ампулу</figcaption></figure></div>
   </div>
 </section>
 <section class="clock sky">
@@ -73,16 +79,18 @@
 <section class="limit"><article><h2>Кому H₂O<span>не подойдёт</span></h2><p>Если ты не умеешь плавать или не сможешь самостоятельно воспользоваться ампулой, останься на поверхности.</p></article></section>
 <section id="routes">
   <h2 class="arc">Куда нырнём?</h2>
+  <aside class="warning wine"><h3>Пока дышишь водой, дышать воздухом нельзя.</h3>
+    <p>Чтобы всплыть раньше часа, используй ампулу. Через час действие формулы закончится само.</p></aside>
   <div class="cards">
     <button data-route="15"><img src="assets/shore.webp" alt=""><span>У поверхности</span><small>15 минут</small></button>
     <button data-route="30" class="wine"><img src="assets/pearl.webp" alt=""><span>Перламутр</span><small>30 минут</small></button>
     <button data-route="60"><img src="assets/deep.webp" alt=""><span>Глубина</span><small>60 минут</small></button>
   </div>
-  <p>Для маршрутов на 15 и 30 минут понадобится ампула возврата.</p>
+  <p>Выбери маршрут. На каждой остановке можно всплыть.</p>
 </section>
 <section class="passport sky">
   <h2>Паспорт<br><span>погружения</span></h2>
-  <p>После симуляции можно скачать свой маршрут с отметками времени и способом возвращения.</p>
+  <p>После симуляции сохрани билет с маршрутом, временем погружения и способом возвращения.</p>
   <article class="ticket"><strong>H₂O</strong> Паспорт маршрута<h3>Перламутр</h3>30 минут　/　возврат с ампулой<b class="badge wine">30′</b></article>
   <div class="tape wine">Паспорт погружения</div>
 </section>
@@ -90,7 +98,7 @@
   <h2 class="arc">Есть вопросы?</h2>
   <div class="notes">
     <article class="sky"><h3>Сколько длится симуляция?</h3><p>Время на сайте ускорено. Ждать целый час не придётся.</p></article>
-    <article class="wine"><h3>Можно выйти раньше?</h3><p>Да, кнопка «На поверхность» доступна на каждом этапе.</p></article>
+    <article class="wine"><h3>Можно выйти раньше?</h3><p>«На поверхность» завершит маршрут. Крестик закроет окно.</p></article>
     <article class="wine"><h3>Можно купить колбу?</h3><p>H₂O — дизайн-фикция. Цена относится к миру проекта, симуляция бесплатная.</p></article>
     <article class="sky"><h3>Что будет после финала?</h3><p>Скачай паспорт или пройди другой маршрут.</p></article>
   </div>
@@ -106,8 +114,9 @@
 </main>
 <footer><span class="logo">H<sub>2</sub>O</span><a href="#top">На поверхность ↑</a><div>Дизайн-фикция о водном дыхании <span>Кристина Фатикова<br>Куратор — Пащенко Олег</span></div></footer>
 <dialog id="dive" aria-labelledby="dive-title">
+  <button class="close" aria-label="Закрыть окно">×</button>
   <img id="dive-art" alt="">
-  <div><p id="dive-step"></p><h2 id="dive-title" tabindex="-1"></h2><p id="dive-copy"></p><div id="dive-actions"></div>
-  <form method="dialog"><button>На поверхность ↑</button></form></div>
+  <div><p id="dive-step"></p><h2 id="dive-title" tabindex="-1"></h2><p id="dive-copy"></p><img id="ticket-preview" alt="" hidden><div id="dive-actions"></div>
+  </div>
 </dialog>
 </body></html>

@@ -1,7 +1,7 @@
 const routes = {
-  15: { title: 'У поверхности', image: 'shore', scene: 'Свет ещё рядом. Волны меняют рисунок над головой, и вода становится средой дыхания.' },
-  30: { title: 'Перламутр', image: 'pearl', scene: 'Поверхность осталась позади. Вода преломляет свет, и привычные очертания меняются.' },
-  60: { title: 'Глубина', image: 'deep', scene: 'Последние лучи доходят до рифа. Тишина и темнота меняют ощущение времени.' },
+  15: { title: 'У поверхности', image: 'shore' },
+  30: { title: 'Перламутр', image: 'pearl' },
+  60: { title: 'Глубина', image: 'deep' },
 };
 const dialog = document.querySelector('#dive');
 const step = document.querySelector('#dive-step');
@@ -21,45 +21,116 @@ function button(label, callback) {
   actions.append(result);
 }
 
-function render(minutes, phase) {
-  const route = routes[minutes];
-  step.textContent = `Симуляция · ${minutes} мин · ${phase + 1}/3`;
-  actions.replaceChildren();
-  art.src = `assets/${phase === 1 && minutes < 60 ? 'return' : route.image}.webp`;
-  const panel = copy.parentElement;
-  panel.classList.remove('phase');
-  requestAnimationFrame(() => panel.classList.add('phase'));
-  if (phase === 0) {
-    heading.textContent = route.title;
-    copy.textContent = `${route.scene} Это художественная симуляция. Можно выйти в любой момент.`;
-    button('Продолжить', () => render(minutes, 1));
-  } else if (phase === 1) {
-    heading.textContent = 'Возвращение к воздуху';
-    copy.textContent = minutes < 60
-      ? 'В этом вымышленном сценарии ампула завершает действие формулы раньше часа.'
-      : 'В этом вымышленном сценарии час закончился. Действие формулы завершено.';
-    button(minutes < 60 ? 'Применить ампулу в сценарии' : 'Завершить маршрут', () => render(minutes, 2));
-  } else {
-    heading.textContent = 'Паспорт маршрута готов';
-    copy.textContent = `${route.title} · ${minutes} минут по сюжету. Ты снова дышишь воздухом.`;
-    button('Скачать паспорт', () => downloadPassport(minutes, route));
+const ticket = document.createElement('canvas');
+ticket.width = 1302;
+ticket.height = 708;
+const preview = dialog.querySelector('#ticket-preview');
+let ticketURL;
+function clearTicket() {
+  if (ticketURL) URL.revokeObjectURL(ticketURL);
+  ticketURL = null;
+  preview.hidden = true;
+  preview.removeAttribute('src');
+}
+const scenes = {
+  15: [
+    [5, 'На мелководье', 'Солнечные блики бегут по песку. За полосой света начинается луг морской травы.', 'К морской траве'],
+    [15, 'У поверхности', 'Сквозь траву видно берег. Маршрут пройден. Достань ампулу из крышки, чтобы снова дышать воздухом.']
+  ],
+  30: [
+    [5, 'Жемчужная тропа', 'За первой жемчужиной виднеется вторая. Цепочка ведёт к раскрытой раковине.', 'Проследить за жемчужинами'],
+    [15, 'Внутри раковины', 'Здесь тихо. На стенках раковины дрожат розовые отблески.', 'Остаться до 30-й минуты'],
+    [30, 'Перламутр', 'Полчаса позади. Можно вернуться с ампулой или задержаться в раковине ещё на полчаса.', 'Остаться ещё на 30 минут'],
+    [45, 'Тихая бухта', 'Свет сменился с розового на синий. С течением в раковину заплывает стайка светящихся точек.', 'Дождаться конца часа']
+  ],
+  60: [
+    [5, 'Начало спуска', 'Солнечные лучи ещё проникают сквозь воду. Под тобой вырастает стена рифа.', 'Спуститься к рифу'],
+    [15, 'Вдоль рифа', 'Течение подхватывает и несёт вдоль кораллов. Впереди последний освещённый выступ.', 'Доплыть до края рифа'],
+    [30, 'Край рифа', 'Риф кончается. Впереди темнота и редкие вспышки планктона. Плыть дальше или достать ампулу?', 'Плыть дальше · ещё 30 минут'],
+    [45, 'В темноте', 'Глаза привыкли к темноте. За каждым движением руки тянется светящийся след. До конца часа — 15 минут.', 'Плыть до конца часа']
+  ]
+};
+
+function drawTicket(route, time) {
+  const ctx = ticket.getContext('2d');
+  ctx.setTransform(3, 0, 0, 3, 0, 0);
+  const wine = '#71102b', milk = '#fffaef';
+  ctx.fillStyle = '#bfe4fa';
+  ctx.fillRect(0, 0, 434, 236);
+  ctx.fillStyle = milk;
+  ctx.beginPath();
+  ctx.roundRect(12, 12, 410, 212, 13);
+  ctx.fill();
+  function write(value, x, y, font, maxWidth, color = wine) {
+    ctx.fillStyle = color;
+    ctx.font = font;
+    ctx.fillText(value, x, y, maxWidth);
   }
-  if (dialog.open) heading.focus();
+  write('H₂O', 28, 54, '700 32px Unbounded', 110);
+  write('ПАСПОРТ МАРШРУТА', 233, 51, '700 17px Oswald', 171);
+  for (let x = 28; x < 402; x += 10) ctx.fillRect(x, 70, 6, 1.5);
+  write(route.title, 28, 119, '700 32px Unbounded', 365);
+  const result = time === 60 ? 'Полный час · без ампулы' : 'Возврат с ампулой · ' + time + ' мин';
+  write(result, 28, 153, '500 18px "Golos Text"', 285, '#480e20');
+  ctx.fillStyle = wine;
+  for (let i = 0; i < 72; i++) ctx.fillRect(28 + i * 4, 172, 1 + (i * i + time + i) % 3, 33);
+  ctx.beginPath();
+  for (let i = 0; i < 36; i++) {
+    const angle = i * Math.PI / 18, radius = i % 2 ? 37 : 43;
+    ctx.lineTo(371 + Math.cos(angle) * radius, 170 + Math.sin(angle) * radius);
+  }
+  ctx.fill();
+  ctx.textAlign = 'center';
+  write(time + '′', 371, 180, '700 26px Oswald', 66, milk);
+  ctx.textAlign = 'left';
+  preview.alt = route.title + '. ' + result;
 }
 
-function downloadPassport(minutes, route) {
-  const passport = [
-    'H2O / ПАСПОРТ МАРШРУТА', route.title, `Длительность по сюжету: ${minutes} минут.`,
-    minutes < 60 ? 'Возврат: ампула завершила действие раньше часа.' : 'Возврат: истёк час действия формулы.',
-    'Статус: дизайн-фикция. Документ относится к художественной симуляции.', 'Автор: Фатикова Кристина.'
-  ].join('\n\n');
-  const url = URL.createObjectURL(new Blob([passport], { type: 'text/plain;charset=utf-8' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = `H2O-passport-${minutes}.txt`;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+function render(minutes, index = 0, surfaced = false) {
+  const route = routes[minutes];
+  const [time, title, scene, next] = scenes[minutes][index] || [60];
+  const full = time === 60;
+  actions.replaceChildren();
+  dialog.classList.toggle('done', surfaced);
+  clearTicket();
+  art.src = 'assets/' + route.image + '.webp';
+  art.style.objectPosition = 'center ' + Math.min(95, 20 + time) + '%';
+  art.style.filter = surfaced ? '' : 'brightness(' + (1 - time / 115) + ')';
+  const panel = copy.parentElement;
+  panel.classList.remove('phase');
+  void panel.offsetWidth;
+  panel.classList.add('phase');
+  step.textContent = surfaced ? 'На поверхности' : route.title + ' · ' + String(time).padStart(2, '0') + ':00 из 60:00';
+  if (surfaced) {
+    heading.textContent = 'Паспорт готов';
+    copy.textContent = 'Ты снова дышишь воздухом.';
+    const link = document.createElement('a');
+    link.className = 'button';
+    link.textContent = 'Скачать билет PNG';
+    link.download = 'H2O-' + route.image + '-' + time + 'min.png';
+    actions.append(link);
+    document.fonts.ready.then(() => {
+      if (!link.isConnected || !dialog.open) return;
+      drawTicket(route, time);
+      ticket.toBlob(blob => {
+        if (!link.isConnected || !dialog.open) return;
+        ticketURL = blob ? URL.createObjectURL(blob) : ticket.toDataURL('image/png');
+        preview.src = link.href = ticketURL;
+        preview.hidden = false;
+      }, 'image/png');
+    });
+    button('Выбрать другой маршрут', () => dialog.close());
+  } else {
+    heading.textContent = full ? 'Час прошёл' : title;
+    copy.textContent = full ? 'Вода светлеет. Действие формулы закончилось, ампула больше не нужна.' : scene;
+    if (next) button(next, () => render(minutes, index + 1));
+    button(full ? 'На поверхность ↑' : 'На поверхность с ампулой ↑', () => render(minutes, index, true));
+  }
+  dialog.scrollTop = 0;
+  if (dialog.open) heading.focus({preventScroll:true});
 }
+
+dialog.querySelector('.close').onclick = () => dialog.close();
 
 document.querySelectorAll('[data-route]').forEach((node) => node.addEventListener('click', () => {
   trigger = node;
@@ -68,6 +139,7 @@ document.querySelectorAll('[data-route]').forEach((node) => node.addEventListene
   heading.focus();
 }));
 dialog.addEventListener('close', () => {
+  clearTicket();
   trigger?.focus();
 });
 const menu = document.querySelector('.menu');
