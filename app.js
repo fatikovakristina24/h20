@@ -361,3 +361,81 @@ function foamBurst() {
 }
 art.addEventListener('load',foamBurst);
 dialog.addEventListener('close',()=>art.parentElement.querySelectorAll('.outgoing,.foam').forEach(el=>el.remove()));
+
+// Scrub decorative layers against their section, not the moving object.
+// Additive transforms preserve the resting angles, buoyancy and hover effects.
+function scrollCurrent() {
+  if (!('IntersectionObserver' in window) || !window.KeyframeEffect ||
+      !('composite' in KeyframeEffect.prototype)) return;
+  const layers = new Map(), active = new Set();
+  const compact = matchMedia('(max-width: 700px)');
+  let raf = 0;
+  function layer(selector, x, y, angle, zoom = 0) {
+    document.querySelectorAll(selector).forEach(el => {
+      const section = el.closest('section');
+      if (!layers.has(section)) layers.set(section, []);
+      const frames = [-1,0,1].map(p => ({
+        transform: `translate3d(${x*p}px,${y*p}px,0) rotate(${angle*p}deg) scale(${1-zoom*p*p})`
+      }));
+      const animation = el.animate(frames, {duration:1000,fill:'both',composite:'add'});
+      animation.pause();
+      animation.currentTime = 500;
+      layers.get(section).push(animation);
+    });
+  }
+  function update() {
+    raf = 0;
+    const height = window.innerHeight;
+    const positions = [];
+    for (const section of active) {
+      const rect = section.getBoundingClientRect();
+      let p = (height - rect.top - rect.bottom) / (height + rect.height);
+      if (section === hero) p = -rect.top / rect.height;
+      positions.push([section, 500 + 500 * Math.max(-1, Math.min(1, p))]);
+    }
+    for (const [section,time] of positions) {
+      for (const animation of layers.get(section)) animation.currentTime = time;
+    }
+  }
+  function requestUpdate() {
+    if (!raf && active.size) raf = requestAnimationFrame(update);
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!layers.has(entry.target)) continue;
+      if (entry.isIntersecting) active.add(entry.target);
+      else active.delete(entry.target);
+    }
+    requestUpdate();
+  }, {rootMargin:'100px'});
+  function setup() {
+    observer.disconnect();
+    active.clear();
+    for (const group of layers.values()) for (const animation of group) animation.cancel();
+    layers.clear();
+    if (motion.matches) return;
+    const small = compact.matches;
+    layer('.conch', small ? -10 : -35, small ? -28 : -78, -16);
+    layer('.coil', small ? 13 : 42, small ? -15 : -46, 22);
+    layer('.strand', small ? 18 : 54, small ? -22 : -58, -11);
+    layer('.glints', 0, small ? -22 : -42, 105, .52);
+    layer('.product', 0, small ? -9 : -16, -4);
+    layer('.volume', -5, -12, 9);
+    layer('.badge', 0, -8, -9);
+    layer('.first img', small ? 0 : -22, small ? -14 : -36, 12, .09);
+    layer('.kit-photo img', 0, -8, -7, .07);
+    layer('.back img', 0, small ? -10 : -24, 13, .08);
+    layer('#conditions figure img', 0, -14, -24, .1);
+    layer('.passport .ticket', small ? 0 : 20, -12, 5, .04);
+    layer('.cap figure img', 0, -6, 0, .08);
+    layer('.tape span', small ? -65 : -145, 0, 0);
+    for (const section of layers.keys()) observer.observe(section);
+  }
+  setup();
+  motion.addEventListener('change', setup);
+  compact.addEventListener('change', setup);
+  window.addEventListener('scroll', requestUpdate, {passive:true});
+  window.addEventListener('resize', requestUpdate);
+  window.addEventListener('pageshow', requestUpdate);
+}
+scrollCurrent();
