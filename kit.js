@@ -36,7 +36,9 @@
     status.textContent = '';
     try {
       const THREE = await import('./assets/three.module.js');
-      stop = viewer(THREE);
+      const {GLTFLoader} = await import('./assets/GLTFLoader.js');
+      const model = await new GLTFLoader().loadAsync('./assets/H2O.glb');
+      stop = viewer(THREE,model);
       spin.textContent = 'Вернуть фото';
       spin.setAttribute('aria-pressed','true');
     } catch (error) {
@@ -46,7 +48,7 @@
     } finally { spin.disabled = false; }
   };
 
-  function viewer(T) {
+  function viewer(T,model) {
     const renderer = new T.WebGLRenderer({alpha:true,antialias:true});
     const canvas = renderer.domElement;
     canvas.tabIndex = 0;
@@ -54,85 +56,97 @@
     const scene = new T.Scene();
     const camera = new T.OrthographicCamera(-2,2,2,-2,.1,20);
     camera.position.z = 6;
-    const flask = new T.Group();
+    const flask = model.scene;
+    flask.scale.setScalar(1/.035);
     scene.add(flask);
-    const mesh = (geometry,material,y=0) => {
-      const obj = new T.Mesh(geometry,material);
-      obj.position.y = y;
-      flask.add(obj);
-      return obj;
+
+    // High dynamic range studio with a warm overhead panel and vertical softboxes.
+    const W=512,H=256,pixels=new Uint16Array(W*H*4);
+    for(let i=0;i<W*H;i++){
+      const u=(i%W)/W, v=Math.floor(i/W)/H;
+      const panel=(x,w,y,h)=>Math.exp(-(((u-x)/w)**8+((v-y)/h)**8));
+      const l=.12+.48*v+9*panel(.34,.026,.55,.215)+4*panel(.15,.012,.51,.28)
+        +3*panel(.055,.042,.46,.32)+6*panel(.64,.028,.54,.27)
+        +5*panel(.85,.085,.73,.11)+3*panel(.42,.22,.11,.08);
+      [l*(.75+.28*v),l*(.91+.1*v),l*1.04,1].forEach((value,k)=>{
+        pixels[i*4+k]=T.DataUtils.toHalfFloat(value);
+      });
+    }
+    const studio=new T.DataTexture(pixels,W,H,T.RGBAFormat,T.HalfFloatType);
+    studio.mapping=T.EquirectangularReflectionMapping;
+    studio.needsUpdate=true;
+    const pmrem=new T.PMREMGenerator(renderer);
+    const reflections=pmrem.fromEquirectangular(studio);
+    scene.environment=reflections.texture;
+    pmrem.dispose();studio.dispose();
+    renderer.toneMapping=T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=.92;
+    const key=new T.DirectionalLight(0xfffaf4,2.1);
+    key.position.set(-4,5,3);
+    scene.add(key);
+    const water=flask.getObjectByName('Water');
+    const crystal=flask.getObjectByName('Flacon').material;
+    Object.assign(crystal,{transmission:0,transparent:true,opacity:.23,depthWrite:false,
+      roughness:.055,envMapIntensity:1.55,side:T.FrontSide});
+    crystal.color.set(0x58788e);
+    // Keep reflected light bright at grazing angles on both glass surfaces.
+    crystal.onBeforeCompile=shader=>{
+      shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+        float edge=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.4);
+        outgoingLight *= .5+1.6*pow(edge,3.);
+        diffuseColor.a = clamp(.035+.56*edge+.16*max(max(outgoingLight.r,outgoingLight.g),outgoingLight.b)-.06,.04,.86);
+        #include <opaque_fragment>`);
     };
-    const glass = new T.ShaderMaterial({
-      vertexShader:`
-        varying vec3 n, pos;
-        void main(){
-          n=normalMatrix*normal;
-          pos=(modelMatrix*vec4(position,1.)).xyz;
-          gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
-        }`,
-      fragmentShader:`
-        varying vec3 n, pos;
-        void main(){
-          vec3 N=normalize(n);
-          float rim=1.-abs(N.z);
-          float line=pos.y-.31+.065*N.z;
-          vec3 water=mix(vec3(.015,.53,.78),vec3(.62,.95,1.),.45-.48*N.y+.12*N.x);
-          vec3 c=mix(water,vec3(.91,.97,1.),smoothstep(-.012,.012,line));
-          c+=.36*exp(-abs(line+.019)*100.);
-          c=mix(c,vec3(.02,.26,.38),smoothstep(.48,.91,rim)*.85);
-          c+=.62*exp(-abs(rim-.80)*32.)+.35*exp(-abs(rim-.57)*46.);
-          c+=vec3(.88)*pow(max(0.,dot(N,normalize(vec3(-.6,.64,.5)))),55.);
-          c+=.56*exp(-abs(N.x+.78)*34.)*smoothstep(-.45,.18,N.y);
-          c+=.55*exp(-abs(N.x-.84)*45.)*(1.-abs(N.y));
-          gl_FragColor=vec4(c,1.);
-        }`
+    Object.assign(water.material,{transmission:0,roughness:.085,metalness:.18,envMapIntensity:1.45});
+    water.material.color.set(0x44b7ed);
+    water.material.onBeforeCompile=shader=>{
+      // Resample the upper liquid rings against the horizontal fill plane.
+      shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',`
+        vec3 transformed=position;
+        if(position.y>-.6){
+          vec3 up=vec3(modelMatrix[0].y,modelMatrix[1].y,modelMatrix[2].y);
+          float fraction=clamp((position.y+.6)/.913,0.,1.);
+          float h=position.y;
+          float prev=sqrt(1.-(position.y/.944)*(position.y/.944));
+          for(int i=0;i<6;i++){
+            float r=sqrt(max(.01,1.-(h/.944)*(h/.944)))/prev;
+            transformed.xz=position.xz*vec2(r,pow(r,.63));
+            float plane=(.313-dot(up.xz,transformed.xz))/up.y;
+            h=mix(position.y,plane+position.y-.313,fraction);
+          }
+          transformed.y=h;
+        }
+      `);
+      shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+        vec3 N=normalize(normal);
+        float edge=pow(1.-abs(N.z),1.2);
+        float depth=clamp(.54-vViewPosition.y*.57,0.,1.);
+        vec3 lagoon=mix(vec3(.12,.77,1.38),vec3(.001,.29,.82),depth);
+        float caustic=pow(abs(sin(28.*N.x+11.*N.y)*cos(32.*N.y-4.*N.x)),4.);
+        outgoingLight=outgoingLight*.29+lagoon*(1.-edge)*(.82+.21*N.x)
+          +vec3(.07,.45,.58)*caustic*edge;
+        float level=-vViewPosition.y;
+        outgoingLight+=vec3(.21,.72,.92)*exp(-abs(level-.312)*180.);
+        outgoingLight+=vec3(.11,.45,.52)*smoothstep(.303,.312,level);
+        #include <opaque_fragment>`);
+    };
+    flask.traverse(o=>{
+      if(!o.isMesh)return;
+      if(o.material.name==='Enamel') {
+        o.material.color.set(0x570018);
+        o.material.clearcoat=.08;
+      }
     });
-    const body = mesh(new T.SphereGeometry(1,96,64),glass);
-    body.scale.z = .47;
-    const red = new T.MeshStandardMaterial({color:0x850d30,roughness:.29,metalness:.28});
-    const steel = new T.MeshStandardMaterial({color:0xffe6be,metalness:.6,roughness:.22});
-    function cylinder(r,h,y,m) {return mesh(new T.CylinderGeometry(r,r,h,64),m,y)}
-    cylinder(.19,.21,1.04,glass);
-    cylinder(.216,.04,1.08,steel);
-    cylinder(.225,.285,1.245,red);
-    const rib = new T.BoxGeometry(.016,.25,.016);
-    for(let i=0;i<48;i++){
-      const a=i*Math.PI/24, ridge=mesh(rib,red,1.245);
-      ridge.rotation.y=a;
-      ridge.position.x=.226*Math.sin(a);
-      ridge.position.z=.226*Math.cos(a);
-    }
-    cylinder(.078,.028,1.4,steel);
-    mesh(new T.TorusGeometry(.064,.012,12,40),steel,1.465);
-    scene.add(new T.HemisphereLight(0xffffff,0xaccfe8,1.65));
-    for (const x of [-3,3]) {
-      const light=new T.DirectionalLight(0xfffaf4,2.4);
-      light.position.set(x,4,2);
-      scene.add(light);
-    }
-    const label=document.createElement('canvas');
-    label.width=768; label.height=320;
-    const ctx=label.getContext('2d');
-    ctx.fillStyle='#650826';
-    ctx.font='bold 255px Georgia,serif';
-    ctx.textAlign='center';
-    ctx.fillText('H₂O',384,232);
-    const ink=new T.CanvasTexture(label);
-    ink.colorSpace=T.SRGBColorSpace;
-    const patch=new T.PlaneGeometry(1.19,.5,48,20);
-    const v=patch.attributes.position;
-    for(let i=0;i<v.count;i++) v.setZ(i,.474*Math.sqrt(1-v.getX(i)**2-v.getY(i)**2));
-    mesh(patch,new T.MeshBasicMaterial({map:ink,transparent:true}));
-    let yaw=.3, pitch=.12, drag, frame, velocity=0;
+    let yaw=.3, pitch=.055, drag, frame, velocity=0;
     const reduced=matchMedia('(prefers-reduced-motion:reduce)');
     function draw(){
-      flask.rotation.set(pitch,yaw,0,'XYZ');
+      flask.rotation.set(pitch,yaw,-.14,'ZXY');
       renderer.render(scene,camera);
     }
     function resize(){
       const w=canvas.clientWidth,h=canvas.clientHeight;
       if(!w||!h)return;
-      renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+      renderer.setPixelRatio(Math.min(2.5,Math.max(1.6,devicePixelRatio)));
       renderer.setSize(w,h,false);
       const half=Math.max(1.66,1.18*h/w);
       camera.top=half;camera.bottom=-half;camera.right=half*w/h;camera.left=-camera.right;
@@ -154,7 +168,7 @@
       if(!drag||drag.pointerId!==e.pointerId)return;
       velocity=(e.clientX-drag.clientX)*5/canvas.clientWidth;
       yaw+=velocity;
-      pitch=T.MathUtils.clamp(pitch+(e.clientY-drag.clientY)*.008,-.65,.65);
+      pitch=T.MathUtils.clamp(pitch+(e.clientY-drag.clientY)*.008,-.39,.39);
       drag=e;draw();
     };
     canvas.onpointercancel=()=>{drag=null};
@@ -170,7 +184,7 @@
       if(!e.key.startsWith('Arrow'))return;
       e.preventDefault();cancelAnimationFrame(frame);
       yaw+=e.key==='ArrowRight'?.2:e.key==='ArrowLeft'?-.2:0;
-      pitch=T.MathUtils.clamp(pitch+(e.key==='ArrowUp'?-.1:e.key==='ArrowDown'?.1:0),-.65,.65);
+      pitch=T.MathUtils.clamp(pitch+(e.key==='ArrowUp'?-.1:e.key==='ArrowDown'?.1:0),-.39,.39);
       draw();
     };
     spin.before(canvas);
@@ -182,8 +196,8 @@
       cancelAnimationFrame(frame);
       observer.disconnect();
       canvas.remove();
-      flask.children.forEach(o=>{o.geometry.dispose();o.material.dispose()});
-      ink.dispose(); renderer.dispose(); renderer.forceContextLoss();
+      flask.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}});
+      reflections.dispose(); renderer.dispose(); renderer.forceContextLoss();
     };
   }
 })();
