@@ -568,3 +568,72 @@ footer .logo {font-size:min(12vw,180px)}
  .cap figure:nth-child(2) img {animation-delay:.17s}
  .cap figure:nth-child(3) img {animation-delay:.34s}
 }
+
+/* Keep each title and its description together, independent of image height. */
+.section-copy {display:grid;align-content:center;gap:clamp(14px,1.45vw,26px);min-width:0}
+.section-copy p {position:static;width:auto;margin:0;max-width:35ch}
+.first .section-copy p,.back .section-copy p,.passport .section-copy p {margin:0;width:auto}
+.first,.back,.passport {height:auto;min-height:0;align-items:center}
+.first {padding-block:2.4vw;grid-template-columns:43% 1fr;column-gap:5%}
+.first img {grid-area:1/1;width:90%;justify-self:center}
+.first .section-copy {grid-area:1/2}
+.first .badge {left:32%;top:20%}
+.first h2 span {display:inline}
+.law h2 {margin:1vw auto}
+.split img {min-height:0;max-height:37vw}
+.split {margin-top:2.2vw}
+.clock .cards {margin-top:2.4vw}
+.clock {padding-block:7vw 8vw}
+.clock article {padding-block:2.4vw 6vw}
+.back,.passport {display:grid;grid-template-columns:48% 46%;gap:3%;padding-block:3vw 11vw}
+.back img {position:static;width:100%;height:33vw;object-fit:contain}
+.back::before {top:11%;height:59%;width:35%;right:10%}
+.back .badge {top:45%}
+.passport {padding-block:8vw 14vw}
+.passport .ticket {position:relative;inset:auto;width:90%;margin:0 auto}
+#conditions {padding-block:3vw;align-items:center;gap:3vw}
+#conditions figure {width:65%;margin:1vw auto 0}
+#conditions li {padding:2.1vw 0 2.1vw 7vw}
+.limit h2 {padding-block:7vw 2.5vw}
+.limit p {padding-block:7vw}
+#routes .warning {margin-top:2vw}
+#routes>p {margin-top:2vw}
+#faq {padding-block:3vw}
+.notes {padding:1.5vw}
+.notes article {padding:2.3vw}
+.notes h3 {margin-bottom:.55em}
+.final {display:grid;justify-items:center;align-content:start;height:auto;padding:3vw 0 4vw;row-gap:1.3vw}
+.final .product {position:relative;inset:auto;width:30vw}
+.final .pill {position:relative;inset:auto;translate:none}
+footer {padding-block:7vw 2.5vw}
+footer div {margin-top:2vw}
+@media(max-width:700px) {
+ .first,.back,.passport {display:flex;flex-direction:column;gap:5vw;padding-inline:6vw}
+ .first {padding-block:7vw}
+ .first img {width:min(61vw,300px);margin:0;order:-1}
+ .first .badge {left:15%;top:16%}
+ .section-copy {text-align:center;justify-items:center;gap:14px}
+ .section-copy h2 {text-align:center}
+ .split img {max-height:70vw}
+ .split {margin-top:5vw}
+ .clock {padding-block:10vw}
+ .clock .cards,.cards {gap:4vw;margin:5vw 1vw 0}
+ .clock article {padding:5vw}
+ .back,.passport {padding-block:7vw 17vw}
+ .back img {order:-1;height:52vw}
+ .back::before {height:43vw;top:11vw;right:18%;width:64%}
+ .back .badge {top:31vw}
+ .passport .ticket {margin:4vw auto 6vw}
+ #conditions {padding-block:6vw}
+ #conditions h2 {text-align:center}
+ #conditions figure {width:min(47vw,240px);margin:3vw auto}
+ #conditions li {padding:4vw 0 4vw 13vw}
+ .limit h2,.limit p {padding-block:10vw}
+ #routes .warning {margin-top:5vw}
+ .notes {padding:2vw;margin-top:3vw}
+ .notes article {padding:5vw}
+ .final {padding:7vw 0 9vw;row-gap:4vw}
+ .final .product {width:52vw}
+ footer {padding-block:10vw 6vw}
+ footer div {margin-top:5vw}
+}
