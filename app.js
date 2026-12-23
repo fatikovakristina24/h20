@@ -93,9 +93,17 @@ function render(minutes, index = 0, surfaced = false) {
   actions.replaceChildren();
   dialog.classList.toggle('done', surfaced);
   clearTicket();
-  art.src = 'assets/' + route.image + '.webp';
-  art.style.objectPosition = 'center ' + Math.min(95, 20 + time) + '%';
-  art.style.filter = surfaced ? '' : 'brightness(' + (1 - time / 115) + ')';
+  const frame = surfaced ? 'beach' : full ? 'ascent' : route.image + '-' + time;
+  art.onerror = () => {
+    art.onerror = null;
+    art.src = 'assets/' + route.image + '.webp';
+  };
+  art.src = 'assets/scenes/' + frame + '.webp';
+  if (!surfaced) {
+    const nextTime = scenes[minutes][index + 1]?.[0];
+    const nextFrame = !next ? 'beach' : nextTime ? route.image + '-' + nextTime : 'ascent';
+    new Image().src = 'assets/scenes/' + nextFrame + '.webp';
+  }
   const panel = copy.parentElement;
   panel.classList.remove('phase');
   void panel.offsetWidth;
