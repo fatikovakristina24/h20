@@ -342,18 +342,18 @@ footer div {align-items:start}
 
 .tape {display:flex}
 .tape span {flex:none;white-space:pre}
-@keyframes current {to {transform:translateX(-100%)}}
-@keyframes buoy {50% {transform:translateY(-1.3vw) rotate(-3deg)}}
+@keyframes current {from {transform:var(--current,translateZ(0))} to {transform:var(--current,translateZ(0)) translateX(-100%)}}
+@keyframes buoy {from {transform:var(--current,translateZ(0))} 50% {transform:var(--current,translateZ(0)) translateY(-1.3vw) rotate(-3deg)}}
 @keyframes gleam {50% {scale:.55;rotate:26deg;opacity:.62}}
 @keyframes surface {from {opacity:0;transform:translateY(18px)}}
 @keyframes measure {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
 @keyframes sway {50% {transform:translateX(3%)}}
 @media(prefers-reduced-motion:no-preference) {
- .product,.first img,.coil {animation:buoy 6s ease-in-out infinite}
+ .product,.first img,.coil {animation:buoy 3.6s ease-in-out infinite}
  .coil {animation-delay:-3s;animation-duration:8s}
  .glints::before,.glints::after {animation:gleam 2.8s ease-in-out infinite}
  .glints::after {animation-delay:-1.4s}
- .tape span {animation:current 45s linear infinite}
+ .tape span {animation:current 26s linear infinite}
  .law .tape span,.passport .tape span {animation-direction:reverse}
  .tape:hover span {animation-play-state:paused}
  .clock .arrived::after {animation:measure 1.25s .3s ease-out backwards}
@@ -669,7 +669,7 @@ footer div {margin-top:2vw}
  background:radial-gradient(circle at 30% 23%,white 3%,#ffffff66 15%,transparent 42%,#c2f6ff42 68%,#fff9 78%);
  box-shadow:inset 1px 1px 2px #fff9,inset -1px -2px 3px #14597377}
 @media(prefers-reduced-motion:no-preference) {
- .hero .product {animation:buoy 6s ease-in-out infinite, emerge 1.15s cubic-bezier(.17,.8,.25,1) both}
+ .hero .product {animation:buoy 3.6s ease-in-out infinite, emerge 1.15s cubic-bezier(.17,.8,.25,1) both}
  .hero .badge,.hero .volume {animation:popIn .7s .55s cubic-bezier(.22,1.55,.45,1) backwards}
  #dive[open] .dive-view::after {display:none}
  #dive::backdrop {backdrop-filter:blur(5px)}
@@ -686,19 +686,33 @@ footer div {margin-top:2vw}
 #dive::-webkit-scrollbar {display:none}
 
 @media(prefers-reduced-motion:no-preference) {
- .hero .conch,.final .conch {animation:shellDrift 4.8s ease-in-out infinite alternate}
- .coil {animation:shellDrift 3.8s -2s ease-in-out infinite alternate-reverse}
- .strand {animation:pearlDrift 4s ease-in-out infinite alternate;transform-origin:75% 45%}
+ .hero .conch,.final .conch {animation:shellDrift 2.5s ease-in-out infinite alternate}
+ .coil {animation:shellDrift 2.2s -2s ease-in-out infinite alternate-reverse}
+ .strand {animation:pearlDrift 2.4s ease-in-out infinite alternate;transform-origin:75% 45%}
  .air-bead {animation-duration:3.8s}
  .current-bubble {position:absolute;pointer-events:none;z-index:1;aspect-ratio:1;border-radius:50%;
  background:radial-gradient(circle at 30% 23%,#fff 4%,#ffffff66 15%,transparent 42%,#9ad9ef55 68%,#fff9 78%);
  box-shadow:inset 1px 1px 2px white,inset -2px -2px 3px #388eb088}
 }
 @keyframes shellDrift {
- from {transform:translateY(.6vw) rotate(-5deg)}
- to {transform:translateY(-2vw) rotate(6deg)}
+ from {transform:var(--current,translateZ(0)) translateY(.6vw) rotate(-5deg)}
+ to {transform:var(--current,translateZ(0)) translateY(-2vw) rotate(6deg)}
 }
 @keyframes pearlDrift {
- from {transform:rotate(-5deg)}
- to {transform:rotate(6deg)}
+ from {transform:var(--current,translateZ(0)) rotate(-5deg)}
+ to {transform:var(--current,translateZ(0)) rotate(6deg)}
+}
+
+@media (prefers-reduced-motion:no-preference) {
+ .drifting {transform:var(--current,translateZ(0))}
+ #dive[open] {animation:diveZoom .56s cubic-bezier(.16,.78,.28,1)}
+}
+@keyframes diveZoom {
+ from {opacity:0;transform:translateY(18px) scale(.8)}
+ to {opacity:1;transform:translateY(0) scale(1)}
+}
+@media (min-width:800px) and (min-height:820px) {
+ #dive {width:570px}
+ #dive h2 {font-size:36px}
+ #dive #dive-copy {font-size:20px}
 }

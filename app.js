@@ -363,10 +363,9 @@ art.addEventListener('load',foamBurst);
 dialog.addEventListener('close',()=>art.parentElement.querySelectorAll('.outgoing,.foam').forEach(el=>el.remove()));
 
 // Scrub decorative layers against their section, not the moving object.
-// Additive transforms preserve the resting angles, buoyancy and hover effects.
+// Scroll and idle motion share a transform without requiring additive Web Animations.
 function scrollCurrent() {
-  if (!('IntersectionObserver' in window) || !window.KeyframeEffect ||
-      !('composite' in KeyframeEffect.prototype)) return;
+  if (!('IntersectionObserver' in window)) return;
   const layers = new Map(), active = new Set();
   const compact = matchMedia('(max-width: 700px)');
   let raf = 0;
@@ -374,16 +373,8 @@ function scrollCurrent() {
     document.querySelectorAll(selector).forEach(el => {
       const section = el.closest('section');
       if (!layers.has(section)) layers.set(section, []);
-      const frames = Array.from({length:33}, (_,i) => {
-        const p = i/16 - 1;
-        return {
-        transform: `translate3d(${x*p}px,${y*p - arc*Math.sin(Math.PI*p)}px,0) rotate(${angle*p}deg) scale(${1-zoom*p*p})`
-        };
-      });
-      const animation = el.animate(frames, {duration:1000,fill:'both',composite:'add'});
-      animation.pause();
-      animation.currentTime = 500;
-      layers.get(section).push(animation);
+      el.classList.add('drifting');
+      layers.get(section).push({el,x,y,angle,zoom,arc});
     });
   }
   function update() {
@@ -396,10 +387,19 @@ function scrollCurrent() {
       if (section === hero) p = -rect.top / Math.min(rect.height, height) * 1.65;
       else p *= 1.42;
       p = Math.sin(Math.max(-1, Math.min(1, p)) * Math.PI / 2);
-      positions.push([section, 500 + 500 * Math.max(-1, Math.min(1, p))]);
+      positions.push([section,p]);
     }
-    for (const [section,time] of positions) {
-      for (const animation of layers.get(section)) animation.currentTime = time;
+    for (const [section,target] of positions) {
+      const group = layers.get(section);
+      const delta = target - (group.position ?? target);
+      const p = Math.abs(delta) < .001 ? target : target - delta * .8;
+      group.position = p;
+      if (p !== target) requestUpdate();
+      const bend = Math.sin(Math.PI*p);
+      for (const {el,x,y,angle,zoom,arc} of group) {
+        el.style.setProperty('--current',
+          `translate3d(${x*p}px,${y*p-arc*bend}px,0) rotate(${angle*p}deg) scale(${1-zoom*p*p})`);
+      }
     }
   }
   function requestUpdate() {
@@ -407,7 +407,7 @@ function scrollCurrent() {
   }
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (!layers.has(entry.target)) continue;
+      if (motion.matches || !layers.has(entry.target)) continue;
       if (entry.isIntersecting) active.add(entry.target);
       else active.delete(entry.target);
     }
@@ -416,7 +416,10 @@ function scrollCurrent() {
   function setup() {
     observer.disconnect();
     active.clear();
-    for (const group of layers.values()) for (const animation of group) animation.cancel();
+    for (const group of layers.values()) for (const {el} of group) {
+      el.style.removeProperty('--current');
+      el.classList.remove('drifting');
+    }
     layers.clear();
     if (motion.matches) return;
     const small = compact.matches;
