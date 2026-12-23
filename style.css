@@ -734,3 +734,9 @@ footer div {margin-top:2vw}
 body:has(#order[open]) {overflow:hidden}
 #buy,#order .pill {position:relative}
 .kit-photo canvas:focus-visible {outline:2px solid var(--wine);border-radius:2.7vw}
+
+@media (min-width:701px) {
+  .hero {background:linear-gradient(var(--milk) 68%,var(--sky) 68%)}
+  .hero::before {top:68%}
+  .hero p,.hero .try {top:78%}
+}
