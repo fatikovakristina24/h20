@@ -370,13 +370,16 @@ function scrollCurrent() {
   const layers = new Map(), active = new Set();
   const compact = matchMedia('(max-width: 700px)');
   let raf = 0;
-  function layer(selector, x, y, angle, zoom = 0) {
+  function layer(selector, x, y, angle, zoom = 0, arc = 0) {
     document.querySelectorAll(selector).forEach(el => {
       const section = el.closest('section');
       if (!layers.has(section)) layers.set(section, []);
-      const frames = [-1,0,1].map(p => ({
-        transform: `translate3d(${x*p}px,${y*p}px,0) rotate(${angle*p}deg) scale(${1-zoom*p*p})`
-      }));
+      const frames = Array.from({length:33}, (_,i) => {
+        const p = i/16 - 1;
+        return {
+        transform: `translate3d(${x*p}px,${y*p - arc*Math.sin(Math.PI*p)}px,0) rotate(${angle*p}deg) scale(${1-zoom*p*p})`
+        };
+      });
       const animation = el.animate(frames, {duration:1000,fill:'both',composite:'add'});
       animation.pause();
       animation.currentTime = 500;
@@ -390,7 +393,9 @@ function scrollCurrent() {
     for (const section of active) {
       const rect = section.getBoundingClientRect();
       let p = (height - rect.top - rect.bottom) / (height + rect.height);
-      if (section === hero) p = -rect.top / rect.height;
+      if (section === hero) p = -rect.top / Math.min(rect.height, height) * 1.65;
+      else p *= 1.42;
+      p = Math.sin(Math.max(-1, Math.min(1, p)) * Math.PI / 2);
       positions.push([section, 500 + 500 * Math.max(-1, Math.min(1, p))]);
     }
     for (const [section,time] of positions) {
@@ -415,20 +420,23 @@ function scrollCurrent() {
     layers.clear();
     if (motion.matches) return;
     const small = compact.matches;
-    layer('.conch', small ? -10 : -35, small ? -28 : -78, -16);
-    layer('.coil', small ? 13 : 42, small ? -15 : -46, 22);
-    layer('.strand', small ? 18 : 54, small ? -22 : -58, -11);
-    layer('.glints', 0, small ? -22 : -42, 105, .52);
-    layer('.product', 0, small ? -9 : -16, -4);
-    layer('.volume', -5, -12, 9);
-    layer('.badge', 0, -8, -9);
-    layer('.first img', small ? 0 : -22, small ? -14 : -36, 12, .09);
-    layer('.kit-photo img', 0, -8, -7, .07);
-    layer('.back img', 0, small ? -10 : -24, 13, .08);
-    layer('#conditions figure img', 0, -14, -24, .1);
-    layer('.passport .ticket', small ? 0 : 20, -12, 5, .04);
-    layer('.cap figure img', 0, -6, 0, .08);
-    layer('.tape span', small ? -65 : -145, 0, 0);
+    layer('.hero .conch', small ? -47 : -120, small ? -72 : -140, -64, .1, 16);
+    layer('.hero .coil', small ? 40 : 98, small ? -36 : -94, 92, .08, 20);
+    layer('.final .conch', small ? -18 : -64, -35, -48, .2, 12);
+    layer('.final .coil', small ? 18 : 65, -26, 74, .19, 16);
+    layer('.strand', small ? 38 : 115, small ? -24 : -65, -38, .08, small ? 26 : 58);
+    layer('.glints', 0, small ? -36 : -76, 245, .5);
+    layer('.hero .product', 0, small ? -46 : -72, -19, .12);
+    layer('.final .product', 0, -9, 15, .16);
+    layer('.volume', -12, -32, 22);
+    layer('.badge', 0, -12, -22);
+    layer('.first img', small ? 0 : -38, small ? -16 : -60, 42, .24, 10);
+    layer('.kit-photo img', 0, -12, -25, .17);
+    layer('.back img', 0, small ? -12 : -34, 41, .21);
+    layer('#conditions figure img', 0, -15, -90, .28);
+    layer('.passport .ticket', small ? 0 : 32, -15, 11, .13);
+    layer('.cap figure img', 0, -6, 9, .18);
+    layer('.tape span', small ? -120 : -260, 0, 0);
     for (const section of layers.keys()) observer.observe(section);
   }
   setup();
@@ -439,3 +447,35 @@ function scrollCurrent() {
   window.addEventListener('pageshow', requestUpdate);
 }
 scrollCurrent();
+
+// Release bubbles from the sides of the flask in response to a swipe.
+let priorScroll = scrollY;
+let lastPulse = -Infinity;
+window.addEventListener('scroll', () => {
+  const speed = Math.abs(scrollY - priorScroll);
+  priorScroll = scrollY;
+  const now = performance.now();
+  if (speed < 5 || motion.matches || dialog.open || now-lastPulse < 155) return;
+  lastPulse = now;
+  for (const flask of document.querySelectorAll('.product')) {
+    const rect = flask.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > innerHeight) continue;
+    const count = Math.min(7, 2 + Math.floor(speed / 10));
+    for (let i=0;i<count;i++) {
+      const bubble = document.createElement('i');
+      bubble.className = 'current-bubble';
+      bubble.setAttribute('aria-hidden','true');
+      const sign = Math.random() < .5 ? 1 : -1;
+      const size = 5 + Math.random()*17;
+      bubble.style.cssText = `width:${size}px;left:${50+sign*(25+Math.random()*12)}%;top:${40+Math.random()*40}%`;
+      flask.append(bubble);
+      const distance = rect.height*(.4 + Math.random()*.55);
+      const drift = sign*(20 + Math.random()*48);
+      bubble.animate([
+        {transform:'scale(.25)',opacity:0},
+        {transform:`translate(${drift*.7}px,${-distance*.3}px) scale(1)`,opacity:1,offset:.32},
+        {transform:`translate(${drift}px,${-distance}px) scale(1.3)`,opacity:0}
+      ],{duration:760+Math.random()*540,easing:'ease-out'}).onfinish=()=>bubble.remove();
+    }
+  }
+},{passive:true});

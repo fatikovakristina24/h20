@@ -683,3 +683,21 @@ footer div {margin-top:2vw}
 
 #dive {scrollbar-width:none;overflow-x:hidden}
 #dive::-webkit-scrollbar {display:none}
+
+@media(prefers-reduced-motion:no-preference) {
+ .hero .conch,.final .conch {animation:shellDrift 4.8s ease-in-out infinite alternate}
+ .coil {animation:shellDrift 3.8s -2s ease-in-out infinite alternate-reverse}
+ .strand {animation:pearlDrift 4s ease-in-out infinite alternate;transform-origin:75% 45%}
+ .air-bead {animation-duration:3.8s}
+ .current-bubble {position:absolute;pointer-events:none;z-index:1;aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 30% 23%,#fff 4%,#ffffff66 15%,transparent 42%,#9ad9ef55 68%,#fff9 78%);
+ box-shadow:inset 1px 1px 2px white,inset -2px -2px 3px #388eb088}
+}
+@keyframes shellDrift {
+ from {transform:translateY(.6vw) rotate(-5deg)}
+ to {transform:translateY(-2vw) rotate(6deg)}
+}
+@keyframes pearlDrift {
+ from {transform:rotate(-5deg)}
+ to {transform:rotate(6deg)}
+}
