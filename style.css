@@ -656,3 +656,30 @@ footer div {margin-top:2vw}
   .hero .tape {rotate:-3deg;bottom:4vw}
 }
 .limit h2 span {margin-top:.32em}
+
+/* The glass and light travel together. */
+.hero .product {position:absolute}
+.product {z-index:1;aspect-ratio:1;pointer-events:none}
+.product img {position:static;width:100%;height:auto}
+.product canvas,.dive-view .outgoing {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.product canvas {z-index:2}
+.dive-view .outgoing {z-index:1;object-fit:cover}
+.dive-view .foam {position:absolute;z-index:2;pointer-events:none;aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 30% 23%,white 3%,#ffffff66 15%,transparent 42%,#c2f6ff42 68%,#fff9 78%);
+ box-shadow:inset 1px 1px 2px #fff9,inset -1px -2px 3px #14597377}
+@media(prefers-reduced-motion:no-preference) {
+ .hero .product {animation:buoy 6s ease-in-out infinite, emerge 1.15s cubic-bezier(.17,.8,.25,1) both}
+ .hero .badge,.hero .volume {animation:popIn .7s .55s cubic-bezier(.22,1.55,.45,1) backwards}
+ #dive[open] .dive-view::after {display:none}
+ #dive::backdrop {backdrop-filter:blur(5px)}
+ #dive-actions .button {transition:scale .22s}
+ #dive-actions .button:active {scale:.97}
+}
+@keyframes emerge {from {scale:.74;opacity:0;rotate:14deg} to {scale:1;opacity:1;rotate:0deg}}
+@keyframes popIn {from {scale:.45;opacity:0}}
+@media(prefers-reduced-motion:reduce) {
+ .product canvas,.dive-view .foam,.dive-view .outgoing {display:none}
+}
+
+#dive {scrollbar-width:none;overflow-x:hidden}
+#dive::-webkit-scrollbar {display:none}

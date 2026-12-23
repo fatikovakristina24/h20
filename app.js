@@ -98,6 +98,7 @@ function render(minutes, index = 0, surfaced = false) {
     art.onerror = null;
     art.src = 'assets/' + route.image + '.webp';
   };
+  if (dialog.open && art.complete && art.naturalWidth) transitionDive(surfaced || full);
   art.src = 'assets/scenes/' + frame + '.webp';
   if (!surfaced) {
     const nextTime = scenes[minutes][index + 1]?.[0];
@@ -238,3 +239,125 @@ art.addEventListener('load', () => {
     if (effect.animationName === 'driftIn') effect.currentTime = 0;
   }
 });
+
+// Light follows the circular glass. Coordinates use a 600-unit square.
+for (const glass of document.querySelectorAll('.product')) {
+  const canvas = glass.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx || !window.IntersectionObserver) continue;
+  const section = glass.parentElement;
+  let visible = false, frame = 0, last = -Infinity, impulse = -10;
+  let x = 304, y = 310;
+  const tau = 2 * Math.PI;
+  const points = Array.from({length: 24}, (_,i) => ({
+    x: 134 + (i*97)%336, radius: 2 + i%5, speed: 28 + i%6*7, offset: (i*89)%315
+  }));
+  function paint(now) {
+    frame = requestAnimationFrame(paint);
+    if (now-last < 32) return;
+    last = now;
+    const t = now/1000, age = t-impulse;
+    ctx.clearRect(0,0,600,600);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(306,306,203,0,tau);
+    ctx.clip();
+    // Specular reflection sweeping over the curved shoulder.
+    const center = 300 + 350*Math.sin(t*.85);
+    const light = ctx.createLinearGradient(center-72,210,center+64,277);
+    for (const [stop,alpha] of [[0,0],[.44,.17],[.48,.46],[.55,.12],[.8,.24],[1,0]]) {
+      light.addColorStop(stop,'rgba(255,255,255,'+alpha+')');
+    }
+    ctx.fillStyle = light;
+    ctx.fillRect(0,0,600,600);
+    ctx.save();
+    ctx.translate(306,306);
+    ctx.rotate(.045);
+    // A moving waterline with a damped wave after a tap.
+    ctx.beginPath();
+    for(let i=-210;i<=210;i+=3) {
+      const h = Math.sin(i*.022+t*2.7)*4 + Math.sin(i*.038-t*2)*2
+        + Math.sin(i*.03-age*11)*Math.exp(-age*2.4)*20;
+      ctx.lineTo(i,-74+h);
+    }
+    ctx.strokeStyle='#ffffffbd';ctx.lineWidth=3;ctx.stroke();
+    ctx.lineTo(220,230);ctx.lineTo(-220,230);ctx.closePath();ctx.clip();
+    ctx.translate(-306,-306);
+    for(const point of points) {
+      const by = 540 - (point.offset+t*point.speed)%315;
+      const bx = point.x + Math.sin(t*1.6+by*.03)*7;
+      if (bx>187 && bx<430 && by>263 && by<368) continue;
+      ctx.globalAlpha=Math.min(.76,(by-225)/50);
+      ctx.beginPath();ctx.arc(bx,by,point.radius,0,tau);
+      ctx.lineWidth=1.5;ctx.strokeStyle='#ecffff';ctx.stroke();
+      ctx.beginPath();ctx.arc(bx-1,by-1,point.radius*.35,0,tau);
+      ctx.fillStyle='white';ctx.fill();
+    }
+    ctx.restore();
+    for(let i=0;i<3;i++){
+      const u=age-i*.12;
+      if(u<0 || u>1.1) continue;
+      ctx.beginPath();ctx.arc(x,y,330*u,0,tau);
+      ctx.strokeStyle='rgba(255,255,255,'+(.82*(1-u/1.1))+')';
+      ctx.lineWidth=5-3*u;ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    if (visible && !motion.matches && !document.hidden && !dialog.open) frame=requestAnimationFrame(paint);
+  }
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(glass);
+  document.addEventListener('visibilitychange',sync);
+  motion.addEventListener('change',sync);
+  new MutationObserver(sync).observe(dialog,{attributes:true,attributeFilter:['open']});
+  section.addEventListener('pointerdown',e=>{
+    if (motion.matches) return;
+    const rect=canvas.getBoundingClientRect();
+    const px=600*(e.clientX-rect.left)/rect.width, py=600*(e.clientY-rect.top)/rect.height;
+    if(Math.hypot(px-306,py-306)>210) return;
+    x=px;y=py;impulse=performance.now()/1000;
+  });
+}
+
+// Reveal the new scene behind a travelling wave, keeping the controls live.
+function transitionDive(ascending) {
+  const view = art.parentElement;
+  view.querySelectorAll('.outgoing,.foam').forEach(el => el.remove());
+  if (motion.matches) return;
+  const previous = new Image();
+  previous.alt = '';
+  previous.className = 'outgoing';
+  previous.src = art.currentSrc || art.src;
+  view.append(previous);
+  const frames = Array.from({length: 21}, (_,i) => {
+    const u = i/20, edge = ascending ? 100 : 0;
+    const points = ['0% '+edge+'%'];
+    for(let n=0;n<=32;n++) {
+      const y = 110 - 120*u + Math.sin(n*.27+u*5)*7 + Math.sin(n*.49-u*4)*2;
+      points.push(n*3.125+'% '+(ascending ? 100-y : y)+'%');
+    }
+    points.push('100% '+edge+'%');
+    return {clipPath:'polygon('+points.join(',')+')'};
+  });
+  const wipe=previous.animate(frames,{duration:850,easing:'cubic-bezier(.36,.1,.19,1)',fill:'forwards'});
+  wipe.onfinish=()=>previous.remove();
+}
+function foamBurst() {
+  if (!dialog.open || motion.matches) return;
+  for(let i=0;i<19;i++) {
+    const bead=document.createElement('i');
+    bead.className='foam';
+    bead.setAttribute('aria-hidden','true');
+    bead.style.cssText='bottom:-24px;left:'+((i*37)%99)+'%;width:'+(4+i*7%16)+'px';
+    art.parentElement.append(bead);
+    const drift=16*Math.sin(i*3.4);
+    bead.animate([
+      {transform:'translate(0,0) scale(.5)',opacity:0},
+      {transform:'translate('+drift+'px,-80px) scale(.85)',opacity:.9,offset:.34},
+      {transform:'translate('+(-drift)+'px,-290px) scale(1.3)',opacity:0}
+    ],{duration:900+i%7*85,delay:i*19,fill:'both'}).onfinish=()=>bead.remove();
+  }
+}
+art.addEventListener('load',foamBurst);
+dialog.addEventListener('close',()=>art.parentElement.querySelectorAll('.outgoing,.foam').forEach(el=>el.remove()));
