@@ -119,7 +119,7 @@ h1 span {font-size:1.11em}
 .kit-photo img {mix-blend-mode:normal}
 .kit-photo .badge {right:6%;top:6%;background:#f9f1df;width:21%}
 .split p {margin-bottom:4vw}
-.split .pill {rotate:-4deg}
+.split p:last-of-type {margin-bottom:clamp(12px,1.15vw,22px)}
 .clock {padding-bottom:10vw}
 .clock h2 {font-size:14.8vw}
 .cards {display:grid;grid-template-columns:repeat(3,1fr);gap:2.6vw;margin:4vw 0 1vw}
