@@ -179,6 +179,7 @@ for (const title of document.querySelectorAll('.arc')) {
   [...label].forEach((letter, index) => {
     const position = index / (label.length - 1) * 2 - 1;
     const glyph = document.createElement('span');
+    glyph.style.setProperty("--letter", index);
     glyph.textContent = letter === ' ' ? ' ' : letter;
     glyph.style.transform = 'translateY(' + position ** 2 * .7 + 'em) rotate(' + position * 17 + 'deg)';
     title.append(glyph);
@@ -204,3 +205,36 @@ if ('IntersectionObserver' in window) {
   }, {threshold: .08});
   document.querySelectorAll('h1,h2:not(dialog h2),.cards > *,.notes article,.ticket,li,.split > div,.back img,figure').forEach(el => reveals.observe(el));
 }
+
+// A small trail of bubbles along the outer edges of each flask.
+const hero = document.querySelector('.hero');
+for (const section of [hero, document.querySelector('.final')]) {
+  const bubbles = document.createDocumentFragment();
+  for (let i = 0; i < 10; i++) {
+    const bead = document.createElement('i');
+    bead.className = 'air-bead';
+    bead.setAttribute('aria-hidden', 'true');
+    const side = i % 2 ? 1 : -1;
+    bead.style.cssText = `left:${50 + side * (17 + i % 5 * 1.8)}%;bottom:18%;
+      width:clamp(5px,${.45 + i % 4 * .31}vw,24px);
+      --drift:${side * (2 + i % 3)}vw;--cycle:${5 + i % 4}s;--lag:-${i * 1.37}s`;
+    bubbles.append(bead);
+  }
+  section.append(bubbles);
+}
+hero.addEventListener('pointermove', event => {
+  if (motion.matches || event.pointerType !== 'mouse') return;
+  const rect = hero.getBoundingClientRect();
+  hero.style.setProperty('--dx', ((event.clientX - rect.left) / rect.width - .5) * 18 + 'px');
+  hero.style.setProperty('--dy', ((event.clientY - rect.top) / rect.height - .5) * 12 + 'px');
+});
+hero.addEventListener('pointerleave', () => {
+  hero.style.removeProperty('--dx');
+  hero.style.removeProperty('--dy');
+});
+art.addEventListener('load', () => {
+  if (motion.matches || !dialog.open) return;
+  for (const effect of art.getAnimations()) {
+    if (effect.animationName === 'driftIn') effect.currentTime = 0;
+  }
+});
