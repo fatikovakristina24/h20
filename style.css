@@ -430,61 +430,106 @@ body:has(#dive[open]) {overflow:hidden}
 #dive-actions a:not([href]) {visibility:hidden}
 header .logo {transform:translateY(-.07em)}
 
-/* Reading scale */
-body {font-size:clamp(16px,1.35vw,22px);line-height:1.43}
+/* One scale for all sections; keep text readable on wide screens. */
+:root {
+ --copy:clamp(17px,1.52vw,23px);
+ --label-size:clamp(15px,1.32vw,20px);
+ --subtitle:clamp(19px,2vw,30px);
+ --title:clamp(34px,4.7vw,76px);
+ --headline:clamp(52px,6.6vw,112px);
+}
+body {font-size:var(--copy);line-height:1.42}
 p {text-wrap:pretty}
+header,footer,.cards small,.split .pill,.cap figcaption,.ticket {font-size:var(--label-size)}
+.hero p,.first p,.back p,.passport p,.limit p,.clock p,#routes p,#routes .warning p,li,.notes p,.split p {
+ font-size:var(--copy);line-height:1.42
+}
+.hero p {background:none;rotate:0;padding:0;width:30%;top:73%;left:3.35%}
+.hero h1 {font-size:var(--headline);line-height:1.04;margin-top:2.4vw}
+.hero h1 span {font-size:inherit}
+.first h2,.first h2 span,.law h2,#kit h2,.clock h2,.back h2,.passport h2,.passport h2 span,
+#conditions h2,#conditions h2::first-line,.limit h2,.limit h2 span,.arc,#routes .arc,.final h2,.final h2 span {
+ font-size:var(--title);line-height:1.09;letter-spacing:-.045em
+}
+h3,.clock h3,.cards button span,.notes h3,.cap h3,.ticket h3 {
+ font-size:var(--subtitle);line-height:1.18;letter-spacing:-.035em;text-wrap:balance
+}
+.hero .try,.final .pill,.badge,.hero .badge,.hero .volume {font-size:var(--label-size)}
+.tape,.hero .tape {font-size:clamp(18px,1.8vw,28px)}
+.clock strong,.ticket strong,li::before {font-size:clamp(32px,3.8vw,60px)}
+footer .logo {font-size:min(12vw,180px)}
+.first {height:auto;display:grid;grid-template-columns:46% 1fr;column-gap:7%;align-content:center;padding-block:6vw}
+.first img {position:static;grid-area:1/1/3/2;width:100%;align-self:center}
+.first h2 {align-self:end;text-align:left}
+.first h2 span {text-align:inherit;margin-top:0}
+.first p {position:static;width:auto;max-width:34ch;margin-top:2vw}
+.first .badge {left:34%;top:19%}
+.law h2 {line-height:1.14;margin:2vw auto 3vw}
+.law .badge {right:10%}
+.split>div {display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.split p {margin-bottom:2.5vw;max-width:34ch}
+.clock article {min-height:0;padding-block:3vw 7vw}
+.clock h3,.cards button span {margin:1.6vw 0 .8vw}
+.back p,.passport p {margin-top:2.4vw;max-width:34ch}
+.back,.passport {min-height:49vw;padding-bottom:12vw}
+.passport .ticket {top:20%}
+.limit h2 {text-align:center;padding:9vw 3vw 4vw}
+.limit h2 span {margin-top:0}
+.limit p {padding:9vw 20vw 10vw;text-wrap:balance}
+.arc,#routes .arc {padding-bottom:4vw}
+.notes {gap:2.5vw}
+.notes article {min-height:0;padding:3vw}
+.notes h3 {min-height:0;margin-bottom:1em}
+.final {height:61vw;padding-top:5vw}
+.final .product {top:29%;width:32%;left:34%}
+.final .coil {top:31%}
+.final .conch {top:36%}
+.final .pill {bottom:5%}
 #dive {font-size:16px;line-height:1.42}
-#dive h2 {font-size:clamp(20px,5.6vw,26px);line-height:1.13;margin:12px 0}
+#dive h2 {font-size:clamp(21px,5.6vw,26px);line-height:1.13;margin:12px 0}
 #dive-step,#dive-actions button,#dive-actions a {font-size:16px}
 #dive-actions {margin-top:8px}
 .dive-view {display:block;position:relative;overflow:hidden;background:var(--sky)}
-@media(min-width:701px) {
- header {font-size:clamp(14px,1.13vw,18px)}
- h3,.notes h3 {font-size:clamp(18px,1.85vw,34px)}
- .hero p,.first p,.back p,.passport p {font-size:clamp(16px,1.44vw,23px)}
- .hero p {background:none;rotate:0;padding:0;max-width:29ch}
- .first h2 {font-size:14vw}
- .first span {font-size:10vw}
- .law h2 {font-size:7.3vw}
- #kit h2 {font-size:8.3vw}
- .clock h2 {font-size:11vw}
- .clock strong {font-size:7.5vw}
- .clock article {min-height:28vw;padding-bottom:6vw}
- .clock h3,.cards button span {font-size:clamp(15px,1.65vw,32px)}
- .back h2,.passport h2 {font-size:6.1vw}
- .back p,.passport p {margin-top:4vw;max-width:38ch}
- #conditions h2 {font-size:5.7vw}
- #conditions h2::first-line {font-size:7.4vw}
- .limit h2 {font-size:9vw}
- .limit span {font-size:7vw}
- .limit p {font-size:clamp(18px,1.8vw,30px);text-wrap:balance}
- .arc,#routes .arc {font-size:6.6vw}
- .cap h3 {font-size:2.1vw}
- .cap figcaption,.cards small {font-size:clamp(14px,1.35vw,23px)}
- .final h2 {font-size:14.5vw}
- .final h2 span {font-size:11.4vw}
- .final .pill {font-size:clamp(16px,1.8vw,30px)}
- .tape {font-size:2.25vw}
- footer {font-size:clamp(14px,1.12vw,18px)}
-}
-@media(min-width:1101px) {
- .hero h1 {font-size:8.45vw;margin-top:1.3vw}
- .hero .try {font-size:clamp(16px,1.35vw,24px)}
- .hero .tape {font-size:1.94vw}
+@media(min-width:701px) and (max-width:1100px) {
+ .hero {height:91vw}
+ .hero::after {top:36vw}
+ .hero .product {bottom:13vw}
+ .hero .try {top:75%;right:3%;width:24%;white-space:normal;text-align:center}
+ .hero p {top:72%;width:25%;font-size:16px;line-height:1.28}
+ .hero .badge {top:50%}
+ .hero .coil {top:36%}
+ .hero .tape {bottom:3vw}
+ .cards button span,.clock h3 {font-size:clamp(16px,2.1vw,22px)}
+ .back,.passport {padding-bottom:15vw}
 }
 @media(max-width:700px) {
- .hero h1 {font-size:16.5vw}
- .hero p,.first p,.back p,.passport p,.clock p,#routes p,li,.notes p,.split p {font-size:clamp(15px,3.8vw,17px);line-height:1.35}
- .hero p {line-height:1.22}
- #kit h2,.back h2,.passport h2 {font-size:9vw}
- .first h2,.final h2 {font-size:14vw}
- .first span,.final h2 span,.clock h2 {font-size:11vw}
- .law h2 {font-size:7.6vw}
- .limit p {font-size:clamp(16px,4vw,19px)}
- .arc,#routes .arc {font-size:7vw}
- .notes h3,.clock h3,.cards button span {font-size:clamp(16px,4vw,21px)}
- .clock article {padding-bottom:10vw}
- .hero .try,.final .pill {font-size:clamp(15px,3.85vw,20px)}
+ :root {--copy:16px;--label-size:15px;--subtitle:19px;--title:clamp(26px,7vw,40px);--headline:clamp(42px,11.8vw,72px)}
+ .hero h1 {margin-top:6vw}
+ .hero p {top:73%;left:6.6%;width:90%;line-height:1.28;font-size:clamp(14px,4vw,16px)}
+ .hero .try {top:83%;max-width:90%;white-space:normal}
+ .first {display:flex;flex-direction:column;align-items:center;padding:10vw 6vw}
+ .first h2 {align-self:center;text-align:center}
+ .first h2 span {display:inline}
+ .first img {width:73vw;margin:4vw auto}
+ .first p {text-align:center}
+ .first .badge {left:9%;top:24%}
+ .law .badge {right:6%;font-size:13px}
+ .split>div,.clock article,.notes article {padding:6vw}
+ .split p {margin-bottom:5vw}
+ .cap figcaption {font-size:14px}
+ .clock h3,.cards button span {margin:4vw 0 2vw}
+ .back,.passport {padding-bottom:21vw}
+ .back .badge {top:33%}
+ .passport .ticket {top:auto}
+ .ticket strong {font-size:7vw}
+ .limit h2 {padding:14vw 4vw 9vw}
+ .limit p {padding:14vw 7vw}
+ .arc,#routes .arc {padding-bottom:7vw}
+ .notes {gap:5vw}
+ .final {height:111vw;padding-top:10vw}
+ .final .product {top:31%;width:54%;left:23%}
+ footer .logo {font-size:16vw}
+ footer {font-size:14px}
 }
 
 /* Light and currents */
@@ -522,13 +567,4 @@ p {text-wrap:pretty}
  .cap figure.arrived img {animation:settle .65s ease-out backwards}
  .cap figure:nth-child(2) img {animation-delay:.17s}
  .cap figure:nth-child(3) img {animation-delay:.34s}
-}
-@media(min-width:701px) and (max-width:1100px) {
- .hero p {top:75%;width:26%;font-size:clamp(14px,1.58vw,17px);line-height:1.28}
-}
-@media(min-width:1101px) and (max-width:1280px) {
- .hero p {font-size:1.34vw}
-}
-@media(max-width:360px) {
- .hero .try {font-size:13px}
 }
