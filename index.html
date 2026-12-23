@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffaef">
   <title>H₂O — Дыши водой</title>
-  <link rel="stylesheet" href="style.css?v=kit16">
+  <link rel="stylesheet" href="style.css?v=kit18">
   <script defer src="app.js?v=flow15"></script>
 </head>
 <body>
@@ -41,10 +41,12 @@
   <h2>Что внутри?</h2>
   <div class="split">
     <figure class="kit-photo"><img src="assets/bottle.webp" alt="Колба H₂O с мини-ампулой в крышке">
-    <b class="badge">2 в 1</b></figure>
+    <b class="badge">2 в 1</b>
+    <button class="pill" id="spin" aria-pressed="false">Вращать в 3D ↻</button>
+    <span id="spin-status" role="status"></span></figure>
     <div><h3>Колба, 50 мл</h3><p>Одна порция формулы H₂O на одно погружение.</p>
     <h3>Ампула возврата</h3><p>Подцепи кольцо на крышке и потяни вверх. Внутри — мини-ампула.</p>
-    <span class="pill">Комплект　/　4 900 ₽</span></div>
+    <button id="buy" class="pill" aria-haspopup="dialog">Купить комплект · 4 900 ₽</button></div>
   </div>
   <div class="cap">
     <h3>Как достать ампулу</h3>
@@ -119,4 +121,14 @@
   <div><p id="dive-step"></p><h2 id="dive-title" tabindex="-1"></h2><p id="dive-copy"></p><img id="ticket-preview" alt="" hidden><div id="dive-actions"></div>
   </div>
 </dialog>
+<dialog id="order" aria-labelledby="order-title">
+  <form method="dialog">
+    <button class="dismiss" aria-label="Закрыть">×</button>
+    <h2 id="order-title">Комплект H₂O</h2>
+    <p>Колба 50 мл и ампула возврата · 4 900 ₽</p>
+    <p>H₂O — вымышленный продукт. Это пробный заказ без оплаты и доставки.</p>
+    <button class="pill wine" value="demo">Оформить пробный заказ</button>
+  </form>
+</dialog>
+<script src="kit.js?v=18"></script>
 </body></html>

@@ -716,3 +716,21 @@ footer div {margin-top:2vw}
  #dive h2 {font-size:36px}
  #dive #dive-copy {font-size:20px}
 }
+
+#kit .split>div {gap:clamp(14px,1.6vw,32px)}
+#kit .split :is(h3,p) {margin:0}
+#kit .split button {background:var(--wine);color:var(--milk);font-size:clamp(16px,1.5vw,28px)}
+#spin {position:absolute;bottom:4%;left:50%;translate:-50% 0;z-index:3}
+.kit-photo canvas {position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;outline-offset:-5px}
+.kit-photo canvas:active {cursor:grabbing}
+.kit-photo:has(canvas) img {visibility:hidden}
+.kit-photo .badge {pointer-events:none}
+#spin-status:not(:empty) {position:absolute;top:3%;right:3%;background:var(--milk);border-radius:1em;padding:.6em;font-size:14px;max-width:60%}
+#order {padding:0;width:min(92vw,480px)}
+#order form {padding:36px 26px;display:grid;gap:20px;justify-items:start}
+#order h2 {margin:0;font-size:clamp(20px,4vw,30px)}
+#order button {margin:0;font-size:17px}
+#order .dismiss {position:absolute;right:6px;top:2px;width:40px;height:40px;padding:0;font:32px sans-serif}
+body:has(#order[open]) {overflow:hidden}
+#buy,#order .pill {position:relative}
+.kit-photo canvas:focus-visible {outline:2px solid var(--wine);border-radius:2.7vw}
